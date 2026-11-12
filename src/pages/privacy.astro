@@ -8,7 +8,7 @@ const eyebrow =
     'font-mono text-[0.6875rem] font-medium tracking-wide text-brand-800 uppercase';
 const display = 'font-serif font-semibold tracking-tight';
 
-const lastUpdated = 'October 22, 2026';
+const lastUpdated = 'November 12, 2026';
 
 type Block = string | { items: string[] };
 
@@ -46,7 +46,7 @@ const sections: Section[] = [
                     'Account and profile information: name, email address, phone number, password (stored only as a one-way hash), avatar, time zone, notification preferences, and, if you sign in with Google, the name, email, and profile image Google shares with us.',
                     'Organization information: the Organization’s name, address, branding, settings, staff roles, plan, and billing contact.',
                     'Membership and household records: membership tier and status, join and renewal dates, household members and their relationships, dates of birth where an Organization requires them for age-based programs, emergency contacts, custom fields the Organization defines, and notes staff add.',
-                    'Staff records, for people an Organization schedules as staff: positions, shifts and the changes made to them, reasons given for missing a shift, emergency contacts, hire date, notes managers add, invitation and employment dates, and the Organization’s confirmation that a staff member aged 14 to 17 has a parent or guardian’s consent.',
+                    'Staff records, for people an Organization schedules as staff: positions, shifts and the changes made to them, reasons given for missing a shift, emergency contacts, hire date, notes managers add, hours worked (clock-in and clock-out times, with the IP address and device used), payroll IDs, pay rates and estimated pay, invitation and employment dates, and the Organization’s confirmation that a staff member aged 14 to 17 has a parent or guardian’s consent.',
                     'Payment information: when you pay or set up a payment method, your card or bank details are entered in fields served by Stripe and sent directly to Stripe. We never receive or store full card numbers or bank account numbers. We keep a payment token, the card brand or bank name, the last four digits, expiration, billing name, and the history of charges, refunds, and payouts needed to run the Organization’s books.',
                     'Documents and signatures: waivers and agreements an Organization asks you to sign, plus the signer’s name, the version signed, the time, and the IP address, as evidence of signing.',
                     'Activity records: check-ins, guest passes, reservations, class and event registrations, attendance, point-of-sale purchases, and add-on purchases.',
@@ -142,6 +142,7 @@ const sections: Section[] = [
                     'Account and membership records: for as long as the account or membership is active, and thereafter as the Organization directs. Organizations control their records and can update or delete them within the Service.',
                     'After an Organization closes its account: Customer Data is available for export for 30 days, then deleted or de-identified within 90 days, except as described below.',
                     'Financial records: charge, refund, payout, and invoice records are kept for up to seven years to meet tax, accounting, and payment-network obligations.',
+                    'Time and pay records: kept while the Organization’s account is open, so it can meet its payroll record-keeping duties. Organizations can download them at any time.',
                     'Signed documents: waiver and agreement signatures are kept for as long as the Organization retains them, because they may be needed to establish what was agreed.',
                     'Security and access logs: generally up to 12 months, or longer if needed to investigate an incident.',
                     'Backups: we keep encrypted backups on a rolling schedule for disaster recovery. Deleted data may persist in backups until they are overwritten; the oldest copies age out within 24 months. We restore backups only to recover from a failure, not to recover individual deleted records.',
@@ -202,7 +203,7 @@ const sections: Section[] = [
         body: [
             'The Service is not directed to children under 13, and we do not knowingly allow them to create accounts or knowingly collect personal information directly from them. If we learn that a child under 13 has created an account, we will delete it.',
             'Organizations often run programs for children and teens, such as swim teams and lessons, and parents or guardians maintain records for the minors in their household. Those records are collected by the Organization or by the responsible adult, not from the child, and the Organization is responsible for obtaining any parental consents the law requires. Parents and guardians can review or update household records in their account, or contact their Organization.',
-            'Organizations may invite people aged 14 to 17 to work as staff. Their accounts hold what the Organization needs to schedule them and let them work: name, email, phone, positions, shifts, and the front-desk actions they take. The Organization is responsible for obtaining the parental consent the law requires.',
+            'Organizations may invite people aged 14 to 17 to work as staff. Their accounts hold what the Organization needs to schedule them and let them work: name, email, phone, positions, shifts, hours worked, and the front-desk actions they take. The Organization is responsible for obtaining the parental consent the law requires.',
         ],
     },
     {

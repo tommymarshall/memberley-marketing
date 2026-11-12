@@ -202,6 +202,24 @@ assert.match(
     'Privacy Policy must say advertising tags never load for staff under 18',
 );
 
+// The app's time clock records staff hours and pay rates (plan 028); these
+// sentences have to be live before that ships.
+assert.match(
+    privacyPage,
+    /hours worked \(clock-in and clock-out times, with the IP address and device used\), payroll IDs, pay rates and estimated pay/,
+    'Privacy Policy must list hours worked and pay among staff records',
+);
+assert.match(
+    privacyPage,
+    /positions, shifts, hours worked, and the front-desk actions they take/,
+    'Privacy Policy must say teen staff accounts hold hours worked',
+);
+assert.match(
+    privacyPage,
+    /Time and pay records: kept while the Organization(’|&#8217;|&rsquo;|')s account is open/,
+    'Privacy Policy must state how long time and pay records are kept',
+);
+
 const helpPage = pages.find(({ pagePath }) => pagePath === 'help/index.html')?.html ?? '';
 
 assert.match(helpPage, /Email Tommy/, 'Help CTA must name the person who answers');
