@@ -21,8 +21,13 @@ import {
 } from "../../config/ui";
 
 // ── Head-to-head ─────────────────────────────────────────────────────────────
-// Competitor details as published on membersplash.com (2026). Re-verify before
-// publishing — comparative claims must stay truthful.
+// Competitor details as published on membersplash.com and
+// support.membersplash.com, re-verified 2026-12-06 (the vendor site changed a
+// lot between July and November 2026: hands-on setup fee removed, member app,
+// Premium text messaging, shift swaps, geofence form field). A promo running
+// to 2026-12-31 gives new clubs the 2027 season free on Premium, so never
+// claim a year-one saving against them. Re-verify before publishing —
+// comparative claims must stay truthful.
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (n/a).
 type Cell = string | boolean | null;
 
@@ -35,7 +40,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "One-time setup fee",
     memberley: "None",
-    competitor: "Optional $500–$1,000",
+    competitor: "None published · self-guided onboarding",
   },
   {
     label: "Payments",
@@ -50,31 +55,36 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "White-label branding on portal & emails",
     memberley: true,
-    competitor: null,
+    competitor: "Club-branded invoices · hosted site",
   },
   {
     label: "Built-in email broadcasts & member segments",
     memberley: true,
     competitor: true,
   },
-  { label: "Free white-glove migration", memberley: true, competitor: true },
+  {
+    label: "Free white-glove migration",
+    memberley: true,
+    competitor: "Data import · self-guided setup",
+  },
+  // Mobile-responsive admin per support.membersplash.com "July 2026 Releases";
+  // installable member app on both plans per
+  // membersplash.com/features/member-splash-app (2026-12).
   {
     label: "Modern, mobile-ready interface",
     memberley: true,
-    competitor: null,
+    competitor: true,
   },
-  // Member Splash’s published app is the front-desk check-in app (iOS, paired
-  // with card-reader hardware) — per internal competitor research 2026-05, no
-  // member-facing app found. Re-verify before publishing.
   {
     label: "Installs on members' phones as an app",
     memberley: true,
-    competitor: "Front-desk check-in app only",
+    competitor: true,
   },
+  // Text Messaging for Premium clubs, release 6.0.146 (2026-10-26).
   {
     label: "SMS broadcasts & one-to-one texts",
     memberley: true,
-    competitor: "Top tier only",
+    competitor: "Premium plan only",
   },
   {
     label: "QuickBooks & Mailchimp integrations",
@@ -85,19 +95,34 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Online dues & auto-renewal",
     memberley: true,
-    competitor: "Auto-renew: future release",
+    competitor: "Installments · auto-renew coming soon",
   },
-  // Initiation fees per membersplash.com/feature-overview/online-payment-processing (2026-08); no tenure-based or special-assessment billing found — re-verify before publishing.
+  // Equity (bond / capital) and initiation fee types, required assessment
+  // products and installments per support.membersplash.com articles 9146333,
+  // 13737583, 13609980 (2026-12). No rule keyed to years of membership found —
+  // re-verify before publishing.
   {
     label: "Capital fees & special assessments",
     memberley: "Tenure-based · one-time · initiation",
-    competitor: "Initiation fee at signup",
+    competitor: "Bond & initiation fees · assessments",
   },
-  // Staffing per Member Splash help center "Staffing – Getting Started" (2026-04) and membersplash.com "Workforce Scheduler – New 2026", as researched in app plan 023 (2026-09-28): headcounts, recurring shifts, My Schedule, time-off requests, and a time clock with review/export, included in the annual price — re-verify before publishing.
+  // Staff scheduler on both plans per membersplash.com/pricing-comparison;
+  // shifts, time off, time clock with CSV / Excel export per "Staffing –
+  // Getting Started" (modified 2026-10-29); shift swaps and trades per
+  // support article 17459942 (2026-10) — re-verify before publishing.
   {
     label: "Staff scheduling",
-    memberley: "Shifts · staff front desk · no time clock yet",
-    competitor: "Shifts · time-off requests · time clock",
+    memberley: "Shifts · time off · cover & swaps · time clock",
+    competitor: "Shifts · time off · swaps · time clock",
+  },
+  // "Geofence Form Field": a boundary drawn on a map checks the address typed
+  // on an application form and can switch resident / non-resident fees
+  // (support article 12753533, modified 2026-11-27). No ZIP or street lists
+  // and no one-per-address rule found.
+  {
+    label: "Residents-only tiers checked by address",
+    memberley: "ZIP & street rules · one household per address",
+    competitor: "Map boundary check on the form",
   },
   { label: "Guest passes & QR check-in", memberley: true, competitor: true },
   { label: "Waitlist automation", memberley: true, competitor: true },
@@ -117,7 +142,7 @@ const builtInExtras: {
 }[] = [
   {
     title: "SMS member texts",
-    desc: "Reach members where they actually reply: broadcasts and one-to-one texts, right alongside everything else.",
+    desc: "Broadcasts and one-to-one texts in a $150/yr module on any plan — not reserved for the top tier.",
     icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   },
   {
@@ -141,9 +166,10 @@ const builtInExtras: {
     icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   },
   {
-    title: "An app on your members' phones",
-    desc: "Members add it to the home screen under your club’s name and colors, and it opens full screen — no app store, nothing to update. Same app runs the front desk from a phone or tablet at the gate.",
-    icon: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+    title: "One household per address",
+    desc: "Residency rules check each household against your ZIP codes and streets, and hold a second application from the same address for your review.",
+    icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    badge: "New",
   },
   {
     title: "Family & joint access",
@@ -158,12 +184,12 @@ const reasons = [
     body: "Connect your own Stripe account in minutes. Members pay your club directly and payouts typically reach your bank in 1–2 business days. The portal and every email carry your logo and colors, not a vendor’s.",
   },
   {
-    title: "No setup fee, lower yearly cost",
-    body: "Member Splash runs $2,000–$3,500 a year before your first member pays, plus $500–$1,000 more if you want hands-on setup. Memberley starts at $0/yr with a 3% payment fee, and there’s nothing to set up.",
+    title: "Lower yearly cost, setup done for you",
+    body: "Member Splash lists $2,000 a year for Essentials and $3,500 for Premium, and onboarding is self-guided. Memberley starts at $0/yr with a 3% payment fee, has no setup fee, and we configure your club for you.",
   },
   {
-    title: "Built this decade",
-    body: "A fast, modern interface your board and your front desk can actually use on a phone or tablet at the gate — not a dated dashboard.",
+    title: "One workspace, phone to front gate",
+    body: "A fast interface your board and your front desk can use on a phone or tablet at the gate, with dues, check-in, email, and texts in the same place.",
   },
   {
     title: "We move you over for free",
@@ -174,11 +200,11 @@ const reasons = [
 const faqs = [
   {
     q: "Is Memberley a good Member Splash alternative for neighborhood pools?",
-    a: "Yes — Memberley is purpose-built for community and neighborhood pools: seasonal membership tiers, guest-pass auto-charge at the gate, QR-code check-in, waitlists, and online dues. The biggest differences are that dues settle to your own Stripe account, the member portal and emails are branded as your club, and there’s no setup fee.",
+    a: "Yes — Memberley is purpose-built for community and neighborhood pools: seasonal membership tiers, guest-pass auto-charge at the gate, QR-code check-in, waitlists, and online dues. The biggest differences are that dues settle to your own Stripe account, the member portal and emails are branded as your club, and the price starts at $0.",
   },
   {
     q: "How does pricing compare to Member Splash?",
-    a: "Member Splash publishes $2,000/yr (Essentials OS) to $3,500/yr (Premium OS), with hands-on setup available for an extra $500–$1,000. Memberley starts at $0/yr — unlimited members, no setup fee — with a 3% payment fee, or a $500/yr Community plan with zero payment fees; either way you add only the modules you need, and every module is free for your entire first year. Standard Stripe processing fees apply, as with any provider. Most neighborhood pools land well under what they’d pay Member Splash in year one.",
+    a: "Member Splash publishes $2,000/yr (Essentials) and $3,500/yr (Premium). Memberley starts at $0/yr — unlimited members, no setup fee — with a 3% payment fee, or a $500/yr Community plan with zero payment fees; either way you add only the modules you need, and every module is free for your entire first year. Standard Stripe processing fees apply, as with any provider. Most neighborhood pools land well under Member Splash’s list price.",
   },
   {
     q: "Where does the money go when members pay?",
@@ -190,15 +216,19 @@ const faqs = [
   },
   {
     q: "Does Memberley have a mobile app?",
-    a: "Yes. Members and staff add Memberley to their phone’s home screen straight from the browser — it gets its own icon under your club’s name, opens full screen, and stays signed in, with nothing to download from an app store and no updates to install. Member Splash’s app is a check-in tool for staff; a Memberley household books a court, pays dues, and pulls up their check-in code from the same icon.",
+    a: "Yes. Members and staff add Memberley to their phone’s home screen straight from the browser — it gets its own icon under your club’s name, opens full screen, and stays signed in, with nothing to download from an app store and no updates to install. A household books a court, pays dues, and pulls up their check-in code from the same icon, and staff run the front desk from it.",
   },
   {
     q: "Can Memberley bill our capital contribution and initiation fee?",
-    a: "Yes. The Assessments & Capital Fees module ($150/yr, free your first year) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. Member Splash collects initiation fees at signup; the recurring, tenure-based part is what boards usually track by hand today.",
+    a: "Yes. The Assessments & Capital Fees module ($150/yr, free your first year) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. Member Splash bills one-time bond, equity, and initiation fees and required assessments; the recurring, tenure-based part is what boards usually track by hand today.",
   },
   {
     q: "Can Memberley schedule our lifeguards and gate staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, can say they can’t make a shift, and — with Front Desk & Check-in or Point of Sale — can work the front desk. Member Splash’s Staffing module is included in its annual price and also has time-off requests and a time clock with review and export; Memberley doesn’t have a time clock yet, so keep your current way of tracking hours if you rely on one.",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. Member Splash’s staff scheduler is included in both of its plans and covers the same ground, including shift trades and a time clock with an export.",
+  },
+  {
+    q: "Can Memberley keep a membership tier to residents only?",
+    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. Member Splash checks the address on an application form against a boundary you draw on a map and can show residents and non-residents different fees.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -372,7 +402,7 @@ const faqs = [
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
           * Member Splash pricing &amp; features as published on
-          membersplash.com (2026). “—” means not advertised by Member Splash;
+          membersplash.com (checked December 2026). “—” means not advertised by Member Splash;
           verify current terms before relying on them.
         </p>
 
@@ -385,8 +415,8 @@ const faqs = [
           >
             How they differ
           </div>
-          {/* "Since 2010" is as published on membersplash.com (verified
-              2026-06). Re-verify before publishing. */}
+          {/* "Since 2010" is as published on membersplash.com/our-story
+              (verified 2026-12). Re-verify before publishing. */}
           <p class="text-[0.875rem] leading-relaxed text-stone-600">
             Member Splash has sold to neighborhood pools since 2010 and can
             also build and host your club website. The difference is where things

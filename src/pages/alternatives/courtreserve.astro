@@ -21,8 +21,13 @@ import {
 } from "../../config/ui";
 
 // ── Head-to-head ─────────────────────────────────────────────────────────────
-// Competitor details as published on courtreserve.com (2026). Re-verify before
-// publishing — comparative claims must stay truthful.
+// Competitor details as published on courtreserve.com and
+// help.courtreserve.com, re-verified 2026-12-06: plans are now Launch ($159/mo
+// billed annually, $199 monthly), Advance and Momentum, with no court count
+// published and seasonal pricing by quote; CourtPay (Stripe-powered) is the
+// preferred processor in the US and Canada; ACH is advertised; a File
+// Repository and embeddable schedule / event widgets are documented.
+// Re-verify before publishing — comparative claims must stay truthful.
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (not advertised).
 type Cell = string | boolean | null;
 
@@ -35,12 +40,12 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Starting price",
     memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
-    competitor: "From $159/mo (annual billing, 8 courts)",
+    competitor: "From $159/mo (Launch plan, annual billing)",
   },
   {
     label: "Payments",
     memberley: "Your own Stripe · 1–2 day payouts",
-    competitor: "Stripe or SafeSave",
+    competitor: "CourtPay, Stripe or SafeSave",
   },
   {
     label: "Email & SMS broadcasts",
@@ -55,7 +60,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Member portal embeds in the website you already have",
     memberley: true,
-    competitor: null,
+    competitor: "Schedule & event widgets",
   },
   { label: "One-time setup fee", memberley: "None", competitor: null },
   {
@@ -66,22 +71,45 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Digital waivers & document library",
     memberley: true,
-    competitor: "Waivers only",
+    competitor: "Waivers · file repository",
   },
   { label: "Installment payment plans", memberley: true, competitor: null },
-  { label: "ACH bank payments for dues", memberley: true, competitor: null },
-  { label: "Free white-glove migration", memberley: true, competitor: null },
+  { label: "ACH bank payments for dues", memberley: true, competitor: true },
+  // help.courtreserve.com article 4051118: member list imported at no charge
+  // during onboarding; $150 after 90 days (2026-12).
+  {
+    label: "Free white-glove migration",
+    memberley: true,
+    competitor: "Member-list import at onboarding",
+  },
   {
     label: "Classes, events & paid registration",
     memberley: "Members + guests · per-class fees · waitlists",
     competitor: true,
   },
   { label: "Online dues & auto-renewal", memberley: true, competitor: true },
-  // Initiation/joining fee per courtreserve.com membership setup (2026-08); no tenure-based or special-assessment billing found — re-verify before publishing.
+  // Initiation fee per help.courtreserve.com "Membership Price", plus "Post Recurring Fees" for ongoing or fixed-term fees (article 4806049), 2026-12; no tenure-based or special-assessment billing found — re-verify before publishing.
   {
     label: "Capital fees & special assessments",
     memberley: "Tenure-based · one-time · initiation",
-    competitor: "Initiation fee at signup",
+    competitor: "Initiation fee · recurring add-on fees",
+  },
+  // courtreserve.com/staff-management is instructor scheduling; help article
+  // 12861116: "CourtReserve doesn't have a traditional clock in/out system for
+  // staff" (2026-12).
+  {
+    label: "Staff scheduling",
+    memberley: "Shifts · time off · cover & swaps · time clock",
+    competitor: "Instructor scheduling only",
+  },
+  // Billing settings mention "eligibility requirements … (e.g., age, residency,
+  // or prior approval)" with no documented address check; an open board idea
+  // asks for ZIP-based membership types (2026-12). Keep this as "not
+  // advertised", never a flat no.
+  {
+    label: "Residents-only tiers checked by address",
+    memberley: "ZIP & street rules · one household per address",
+    competitor: null,
   },
   {
     label: "Guest passes, check-in & waitlist",
@@ -190,6 +218,11 @@ const builtInExtras = [
 // Every number below is reproducible from the public board. Re-verify before
 // republishing: the board moves, and stale comparative claims are not defensible.
 const auditDate = "August 17, 2026";
+// The named ideas in `longWaits` and the QuickBooks callout were rechecked
+// against their threads on this date. The headline counts and the status mix
+// were NOT recomputed and stay a dated snapshot of the August crawl; by this
+// date the board listed about 2,270 ideas.
+const recheckDate = "December 6, 2026";
 
 const ideaHeadlines = [
   {
@@ -200,17 +233,17 @@ const ideaHeadlines = [
   {
     figure: "549",
     label: "never got a reply or a status",
-    note: "27% of the board. No comment from anyone, no status from the product team. 424 of them are past 90 days.",
+    note: "27% of the board. No comment from anyone, no status from the product team. 424 of them were past 90 days.",
   },
   {
     figure: "68%",
-    label: "of the last year is untriaged",
-    note: "Of 733 ideas submitted in the last 12 months, 497 still carry no status at all.",
+    label: "of a year’s ideas untriaged",
+    note: "Of 733 ideas submitted in the 12 months before our count, 497 still carried no status at all.",
   },
   {
     figure: "98%",
     label: "past CourtReserve’s own deadline",
-    note: "Their board says ideas sit in “Waiting on Votes” for 90 days. 533 of 546 have been there longer — a median of 401 days.",
+    note: "Their board says ideas sit in “Waiting on Votes” for 90 days. 533 of 546 had been there longer — a median of 401 days.",
   },
 ];
 
@@ -234,9 +267,12 @@ const ideaStatuses: {
 ];
 
 // Ideas CourtReserve customers are still waiting on, that a Memberley club has
-// today. Status and duration are as recorded on CourtReserve’s public board on
-// the audit date; the Memberley column maps to capabilities described elsewhere
-// on this page.
+// today. Status, votes and duration are as shown on each thread on
+// `recheckDate`; the Memberley column maps to capabilities described elsewhere
+// on this page. Dropped on the recheck: "Promo codes" (Completed 2026-08-17),
+// "Event discounting" (Completed 2026-08-19) and "Membership payment plans"
+// (thread no longer found). Tournament Manager, once the top open idea, went
+// to Beta on 2026-12-02 — do not cite it as unbuilt.
 const longWaits: {
   idea: string;
   votes: number;
@@ -246,45 +282,31 @@ const longWaits: {
 }[] = [
   {
     idea: "Integrate QuickBooks",
-    votes: 183,
+    votes: 184,
     status: "Accepted for Future Development",
-    waiting: "6.1 yrs",
+    waiting: "6.4 yrs",
     memberley: "Included on every plan",
   },
   {
     idea: "Customize all system emails",
-    votes: 221,
+    votes: 239,
     status: "In Progress",
-    waiting: "3.5 yrs",
+    waiting: "3.8 yrs",
     memberley: "Branded emails · $100/yr module",
   },
   {
-    idea: "Email marketing platform integration",
-    votes: 73,
-    status: "Waiting on Votes",
-    waiting: "4.4 yrs",
-    memberley: "Mailchimp sync, included",
-  },
-  {
-    idea: "Event discounting",
-    votes: 81,
+    idea: "Staff timeclock (Homebase integration)",
+    votes: 206,
     status: "Accepted for Future Development",
-    waiting: "4.3 yrs",
-    memberley: "Discount codes, included",
+    waiting: "2.2 yrs",
+    memberley: "Built-in time clock · Staffing module",
   },
   {
-    idea: "Promo codes",
-    votes: 147,
-    status: "In Progress",
-    waiting: "1.1 yrs",
-    memberley: "Discount codes, included",
-  },
-  {
-    idea: "Membership payment plans",
-    votes: 4,
-    status: "In Progress",
-    waiting: "1.9 yrs",
-    memberley: "Installment plans, included",
+    idea: "Email marketing platform integration",
+    votes: 77,
+    status: "Waiting on Votes",
+    waiting: "4.7 yrs",
+    memberley: "Mailchimp sync, included",
   },
 ];
 
@@ -310,7 +332,7 @@ const faqs = [
   },
   {
     q: "How does pricing compare to CourtReserve?",
-    a: "CourtReserve publishes plans from $159/month on annual billing for up to 8 courts, billed year-round. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — plus flat-priced add-on modules ($100–$250/yr) you enable only if you need them, free for your entire first year.",
+    a: "CourtReserve publishes plans from $159/month on annual billing ($199 month to month) for its Launch plan, with seasonal pricing by quote. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — plus flat-priced add-on modules ($100–$250/yr) you enable only if you need them, free for your entire first year.",
   },
   {
     q: "Are texts and emails metered?",
@@ -334,7 +356,15 @@ const faqs = [
   },
   {
     q: "How quickly does CourtReserve act on customer feature requests?",
-    a: `You can measure it yourself — CourtReserve runs a public idea board at feedback.courtreserve.com. As of ${auditDate} it held 2,028 ideas. 549 of them (27%) had never received a reply or been given a status, and of the 733 submitted in the previous 12 months, 497 still carried no status at all. The board’s own rules say an idea sits in "Waiting on Votes" for 90 days; 533 of the 546 ideas in that status had been there longer, a median of 401 days. Ideas marked "Accepted for Future Development" had been waiting a median of 1.8 years, and the top-voted idea on the entire board has been accepted-but-unbuilt since July 2020.`,
+    a: `You can measure it yourself — CourtReserve runs a public idea board at feedback.courtreserve.com. As of ${auditDate} it held 2,028 ideas. 549 of them (27%) had never received a reply or been given a status, and of the 733 submitted in the previous 12 months, 497 still carried no status at all. The board’s own rules say an idea sits in "Waiting on Votes" for 90 days; 533 of the 546 ideas in that status had been there longer, a median of 401 days. Ideas marked "Accepted for Future Development" had been waiting a median of 1.8 years, and QuickBooks integration, one of the most-voted ideas on the board, was still accepted-but-unbuilt when we rechecked on ${recheckDate}, as it has been since July 2020. The board has since grown to about 2,270 ideas.`,
+  },
+  {
+    q: "Can Memberley schedule our front-desk and facility staff?",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. CourtReserve schedules instructors for lessons and clinics, and its help center says it has no traditional clock in and out for staff.",
+  },
+  {
+    q: "Can Memberley keep a membership tier to residents only?",
+    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. We found no published address check in CourtReserve.",
   },
   {
     q: "Do you work with Northern Virginia clubs?",
@@ -636,7 +666,7 @@ const faqs = [
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
           * CourtReserve pricing &amp; features as published on courtreserve.com
-          (2026). “—” means not advertised by CourtReserve; verify current terms
+          (checked December 2026). “—” means not advertised by CourtReserve; verify current terms
           before relying on them.
         </p>
 
@@ -679,7 +709,7 @@ const faqs = [
               class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900"
               >feedback.courtreserve.com</a
             >, so anyone can check the numbers below. We read all {ideaHeadlines[0].figure} ideas on
-            it. This is what club owners are waiting on.
+            it on {auditDate}. This is what club owners were waiting on.
           </p>
         </div>
 
@@ -714,21 +744,22 @@ const faqs = [
         <div class="mt-16 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <h3 class={`text-[1.375rem] ${display} text-stone-900`}>
-              Where those 2,028 ideas sit today
+              Where those 2,028 ideas sat
             </h3>
             <p
               class="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-stone-600"
             >
-              Nearly a third have never been triaged at all. Another quarter are
-              parked in a 90-day voting window that has, in practice, lasted
-              more than a year. Roughly one idea in six has actually shipped.
+              Nearly a third had never been triaged at all. Another quarter were
+              parked in a 90-day voting window that had, in practice, lasted
+              more than a year. Roughly one idea in six had actually shipped.
             </p>
             <p
               class="mt-5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-stone-600"
             >
-              The single most-voted idea on the board — 282 votes, submitted in
-              2018 — has been marked “Accepted for Future Development” since
-              July 2020. Six years accepted, still not built.
+              QuickBooks integration, one of the most-voted ideas on the board
+              at 184 votes, has been marked “Accepted for Future Development”
+              since July 2020. On {recheckDate} it was still there: more than
+              six years accepted, not yet built.
             </p>
           </div>
 
@@ -779,9 +810,10 @@ const faqs = [
           <p
             class="mt-3 max-w-[62ch] text-[0.9375rem] leading-relaxed text-stone-600"
           >
-            Each of these is an open request on CourtReserve’s own board, with
-            the status and the time it has held that status. Every one of them
-            is something a Memberley club can use today.
+            Each of these was an open request on CourtReserve’s own board on
+            {recheckDate}, with the status and the time it had held that
+            status. Every one of them is something a Memberley club can use
+            today.
           </p>
 
           <div
@@ -839,11 +871,12 @@ const faqs = [
           <p
             class="mt-4 max-w-[86ch] font-mono text-[0.75rem] leading-relaxed tracking-wide text-stone-500"
           >
-            * All figures from a full read of the public board at
-            feedback.courtreserve.com on {auditDate}. Time in status is measured
-            from each idea’s dated status change, not its submission date.
-            Statuses reflect what CourtReserve’s board reported on that date;
-            check the board for current status before relying on it.
+            * Board totals and the status mix are from a full read of the
+            public board at feedback.courtreserve.com on {auditDate}; the board
+            has since grown to about 2,270 ideas. The requests in this table
+            were rechecked on {recheckDate}. Time in status is measured from
+            each idea’s dated status change, not its submission date. Check
+            the board for current status before relying on it.
           </p>
         </div>
       </div>

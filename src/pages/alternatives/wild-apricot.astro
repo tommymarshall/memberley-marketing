@@ -21,10 +21,15 @@ import {
 } from "../../config/ui";
 
 // ── Head-to-head ─────────────────────────────────────────────────────────────
-// Competitor details as published on wildapricot.com (2026): contact-tier
-// pricing from $66/mo at 100 contacts, 60-day trial, no setup fees, Personify
-// Payments (AffiniPay) at 2.9% + 30¢. Re-verify before publishing —
-// comparative claims must stay truthful.
+// Competitor details as published on wildapricot.com and
+// gethelp.wildapricot.com, re-verified 2026-12-06: contact-tier pricing from
+// $66/mo at 100 active contacts (archived contacts don't count), 60-day
+// trial, no setup fees, Personify Payments at 2.99% + 30¢ plus a $4.99
+// monthly account fee (help article 2012), a 20% subscription surcharge for
+// third-party processors (article 1661), Text Messaging as a paid add-on
+// (article 1965). An older vendor blog post still quotes 2.9% — the product
+// page and help center say 2.99%. Re-verify before publishing — comparative
+// claims must stay truthful.
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (not advertised).
 type Cell = string | boolean | null;
 
@@ -47,7 +52,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Payments",
     memberley: "Your own Stripe · 1–2 day payouts",
-    competitor: "Personify Payments · 2.9% + 30¢",
+    competitor: "Personify Payments · 2.99% + 30¢ · $4.99/mo",
   },
   {
     label: "Member portal embeds in the website you already have",
@@ -57,7 +62,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "White-label branding on portal & emails",
     memberley: true,
-    competitor: null,
+    competitor: "Custom domain · footer branding off on request",
   },
   {
     label: "Built-in email broadcasts & member segments",
@@ -67,19 +72,19 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "SMS broadcasts & one-to-one texts",
     memberley: true,
-    competitor: null,
+    competitor: "Paid add-on · priced per message",
   },
   { label: "Online dues & auto-renewal", memberley: true, competitor: true },
-  // Application fees + optional "extra costs" per gethelp.wildapricot.com/en/articles/136 (2026-08); no tenure-based or special-assessment billing found — re-verify before publishing.
+  // Required "extra cost" membership fields, with a one-time initiation fee as a documented use, per gethelp.wildapricot.com/en/articles/136 (2026-12); no tenure-based or special-assessment billing found — re-verify before publishing.
   {
     label: "Capital fees & special assessments",
     memberley: "Tenure-based · one-time · initiation",
-    competitor: "Application fee · optional extras",
+    competitor: "Initiation fee · optional extras",
   },
   {
     label: "Guest passes & QR gate check-in",
     memberley: true,
-    competitor: null,
+    competitor: "QR check-in for events only",
   },
   {
     label: "Reservations (lanes / courts / rooms)",
@@ -89,11 +94,25 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Point of sale & snack bar",
     memberley: true,
-    competitor: null,
+    competitor: "In-person payments in the admin app",
   },
   {
     label: "Digital waivers with e-signature",
     memberley: true,
+    competitor: "Terms checkbox on forms",
+  },
+  // No employee shifts, time off or time clock on wildapricot.com, its add-ons
+  // page or release notes 9.18–9.21.1 (2026-12).
+  {
+    label: "Staff scheduling",
+    memberley: "Shifts · time off · cover & swaps · time clock",
+    competitor: null,
+  },
+  // No ZIP, street or one-per-address rule on a membership level found
+  // (2026-12).
+  {
+    label: "Residents-only tiers checked by address",
+    memberley: "ZIP & street rules · one household per address",
     competitor: null,
   },
   {
@@ -103,7 +122,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   },
   {
     label: "Mobile member experience",
-    memberley: "Browser-based — nothing to install",
+    memberley: "Home-screen app · no app store",
     competitor: "Member app",
   },
   {
@@ -116,7 +135,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
 const reasons = [
   {
     title: "Unlimited members — contacts aren’t a meter",
-    body: "Wild Apricot prices by the size of your database: every lapsed member, prospect, and newsletter subscriber counts toward your contact tier, and the bill steps up as the list grows. Memberley includes unlimited members on every plan, starting at $0/yr with a 3% payment fee.",
+    body: "Wild Apricot prices by the size of your database: every active contact counts toward your tier — event registrants and lapsed members included, until you archive them — and a bigger list means a bigger tier. Memberley includes unlimited members on every plan, starting at $0/yr with a 3% payment fee.",
   },
   {
     title: "Built for the front gate, not just the database",
@@ -124,7 +143,7 @@ const reasons = [
   },
   {
     title: "Your own Stripe — and your own brand",
-    body: "Wild Apricot routes cards through its integrated Personify Payments at 2.9% + 30¢, and other processors cost extra. With Memberley you connect your own Stripe account: payouts typically reach your bank in 1–2 business days, and the portal and every email carry your club’s branding.",
+    body: "Wild Apricot routes cards through its integrated Personify Payments at 2.99% + 30¢ plus a $4.99 monthly fee, and adds 20% to your subscription if you use another processor such as Stripe. With Memberley you connect your own Stripe account: payouts typically reach your bank in 1–2 business days, and the portal and every email carry your club’s branding.",
   },
   {
     title: "We move you over for free",
@@ -151,7 +170,7 @@ const builtInExtras: {
   },
   {
     title: "SMS member texts",
-    desc: "Reach members where they actually reply: broadcasts and one-to-one texts, right alongside everything else.",
+    desc: "Broadcasts and one-to-one texts, with 1,000 messages a month included in the Communications module — no charge per recipient.",
     icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   },
   {
@@ -170,32 +189,41 @@ const builtInExtras: {
     icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   },
   {
-    title: "Family & joint access",
-    desc: "Invite one adult family member to share the membership with their own login. Either person can manage family details, bookings, registrations, and payments.",
-    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    title: "Residency rules",
+    desc: "Keep a tier to residents only: each household’s address is checked against your ZIP codes and streets, with one household per address.",
+    icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    badge: "New",
   },
 ];
 
 const faqs = [
   {
     q: "Is Memberley a good Wild Apricot alternative for pools and clubs?",
-    a: "Yes — if your organization has a physical facility, Memberley is purpose-built for it: seasonal membership tiers, online dues with auto-renewal, guest passes that auto-charge at the gate, QR check-in, lane and court reservations, and waitlists. Wild Apricot is general membership software, and those club operations aren’t part of its published feature set.",
+    a: "Yes — if your organization has a physical facility, Memberley is purpose-built for it: seasonal membership tiers, online dues with auto-renewal, guest passes that auto-charge at the gate, QR check-in, lane and court reservations, and waitlists. Wild Apricot is general membership software: its QR check-in is for event registrants, and guest passes, gate check-in, and facility reservations aren’t part of its published feature set.",
   },
   {
     q: "How does pricing compare to Wild Apricot?",
-    a: "Wild Apricot prices by contact-database size, starting at $66/month for a tier of just 100 contacts, and every prospect, lapsed member, and newsletter subscriber counts toward the tier. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
+    a: "Wild Apricot prices by contact-database size, starting at $66/month for a tier of just 100 contacts, and every active contact counts toward the tier, not just members. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
   },
   {
     q: "What counts as a contact in Wild Apricot?",
-    a: "Everyone in the database — active members, lapsed members, event attendees, and newsletter subscribers all count toward your contact tier. A 350-family pool with spouses and a mailing list can outgrow a tier quickly. Memberley has no member or contact caps on any plan.",
+    a: "Every active contact in the database, not only members: event registrants and other non-members count, and so do lapsed members until you archive them. Archived contacts don’t count. A 350-family pool with spouses and a mailing list can outgrow a tier quickly. Memberley has no member or contact caps on any plan.",
   },
   {
     q: "Where does the money go when members pay?",
-    a: "Into your own Stripe account. You connect Stripe in under 10 minutes, and dues, renewals, and guest fees typically deposit to your bank in 1–2 business days — no integrated processor in the middle. Wild Apricot’s integrated Personify Payments charges 2.9% + 30¢ per transaction.",
+    a: "Into your own Stripe account. You connect Stripe in under 10 minutes, and dues, renewals, and guest fees typically deposit to your bank in 1–2 business days — no integrated processor in the middle. Wild Apricot’s integrated Personify Payments charges 2.99% + 30¢ per card transaction, plus a $4.99 monthly account fee.",
   },
   {
     q: "Can we keep our existing club website?",
     a: "Yes. Memberley’s member portal embeds into the site you already have, themed to match. Wild Apricot centers on its hosted website builder, which you don’t need if you already have a site you like.",
+  },
+  {
+    q: "Can Memberley schedule our lifeguards and gate staff?",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. Staff scheduling isn’t part of Wild Apricot’s published feature set.",
+  },
+  {
+    q: "Can Memberley keep a membership tier to residents only?",
+    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. Wild Apricot lets an admin approve each application, but we found no published rule that checks an address against a service area.",
   },
   {
     q: "Do you work with Northern Virginia pools?",
@@ -368,7 +396,7 @@ const faqs = [
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
           * Wild Apricot pricing &amp; features as published on wildapricot.com
-          (2026). “—” means not advertised by Wild Apricot; verify current terms
+          (checked December 2026). “—” means not advertised by Wild Apricot; verify current terms
           before relying on them.
         </p>
 
@@ -385,7 +413,7 @@ const faqs = [
             Wild Apricot is general membership software — now part of
             Momentive Software — with a 60-day free trial, a hosted website
             builder, a member app, and nonprofit features like donations, aimed
-            at professional associations and nonprofit chapters. Memberley is for clubs with a physical facility — pools,
+            at associations, nonprofits, and clubs of every kind. Memberley is for clubs with a physical facility — pools,
             swim &amp; tennis clubs, and HOAs — where dues, guest passes,
             reservations, and gate check-in need to work as one system.
           </p>

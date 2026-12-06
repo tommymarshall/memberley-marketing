@@ -21,11 +21,16 @@ import {
 } from "../../config/ui";
 
 // ── Head-to-head ─────────────────────────────────────────────────────────────
-// Competitor details as published by ClubExpress (clubexpress.com pricing
-// sheet + help center, 2026): 42¢/member/mo sliding scale, $150 basic setup,
-// website packs $960–$4,850, cards 2.99% + 20¢ (own merchant allowed),
-// QuickBooks $20/mo, texting 2–4¢/message, 60-day trial. Re-verify before
-// publishing — comparative claims must stay truthful.
+// Competitor details as published by ClubExpress (clubexpress.com/pricing,
+// /merchantaccount, the pricing content page and help.clubexpress.com),
+// re-verified 2026-12-06: 42¢/member/mo sliding scale ($24 monthly minimum),
+// $150 basic setup, website packs $1,150–$3,800, Basic card processing
+// 2.99% + 30¢ into the club's own Stripe account (Premium 3.99% + 30¢ through
+// ClubExpress), QuickBooks $20/mo, Guest Passes $40/mo, Resource Scheduling
+// $20/mo, texting billed per message plus a monthly fee (no rate published),
+// 60-day trial. The downloadable pricing PDF is from 2017 and obsolete — do
+// not cite it. Re-verify before publishing — comparative claims must stay
+// truthful.
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (not advertised).
 type Cell = string | boolean | null;
 
@@ -43,12 +48,12 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "One-time setup fee",
     memberley: "None",
-    competitor: "$150 · site build-outs $960–$4,850",
+    competitor: "$150 · site build-outs $1,150–$3,800",
   },
   {
     label: "Payments",
     memberley: "Your own Stripe · 1–2 day payouts",
-    competitor: "2.99% + 20¢, or your own merchant",
+    competitor: "Your own Stripe at 2.99% + 30¢, or 3.99% + 30¢",
   },
   {
     label: "Member portal embeds in the website you already have",
@@ -58,7 +63,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "White-label branding on portal & emails",
     memberley: true,
-    competitor: null,
+    competitor: "Your domain on a ClubExpress site",
   },
   {
     label: "Built-in email broadcasts & member segments",
@@ -68,7 +73,7 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "SMS broadcasts & one-to-one texts",
     memberley: true,
-    competitor: "2–4¢ per text + monthly number fee",
+    competitor: "Per-message fee + monthly fee",
   },
   {
     label: "QuickBooks integration",
@@ -82,10 +87,13 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
     memberley: "Tenure-based · one-time · initiation",
     competitor: "Initiation fee · additional charges",
   },
+  // Guest Passes module $40/mo (clubexpress.com pricing content page); Check-In
+  // Desk with barcode lookup and self check-in per help.clubexpress.com
+  // articles 23211666430619 / 23211364242203 (2026-12).
   {
     label: "Guest passes & QR gate check-in",
     memberley: true,
-    competitor: null,
+    competitor: "Guest passes $40/mo · barcode check-in",
   },
   {
     label: "Reservations (lanes / courts / rooms)",
@@ -95,11 +103,28 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
   {
     label: "Point of sale & snack bar",
     memberley: true,
-    competitor: "Paid add-on module",
+    competitor: "In-person payments in the mobile app",
   },
+  // Joining agreement, event waivers with a stored signature, and e-signed
+  // guest-pass waivers per help.clubexpress.com (2026-12).
   {
     label: "Digital waivers with e-signature",
     memberley: true,
+    competitor: "Joining, event & guest waivers",
+  },
+  // Volunteer slots with hours tracking only; no employee shifts, time off or
+  // time clock found on clubexpress.com or its help center (2026-12).
+  {
+    label: "Staff scheduling",
+    memberley: "Shifts · time off · cover & swaps · time clock",
+    competitor: "Volunteer sign-up slots",
+  },
+  // No ZIP, street or one-per-address rule on a member type found; the nearest
+  // features are manual application approval and Google address validation
+  // (2026-12).
+  {
+    label: "Residents-only tiers checked by address",
+    memberley: "ZIP & street rules · one household per address",
     competitor: null,
   },
   {
@@ -121,11 +146,11 @@ const reasons = [
   },
   {
     title: "No setup fee, no website packs",
-    body: "ClubExpress charges $150 for basic setup, and its configured website build-outs run $960 to $4,850. Memberley has no setup fee at all — we import your roster and set up your branded portal for free.",
+    body: "ClubExpress charges $150 for basic setup, and its configured website build-outs run $1,150 to $3,800. Memberley has no setup fee at all — we import your roster and set up your branded portal for free.",
   },
   {
     title: "The good stuff isn’t an add-on",
-    body: "On ClubExpress, QuickBooks sync is $20/month, texting is metered per message, and modules like point of sale and resource scheduling carry their own one-time and monthly fees. Memberley’s modules are flat-priced and free for your entire first year, and QuickBooks and Mailchimp sync are built in — no meters.",
+    body: "On ClubExpress, QuickBooks sync is $20/month, texting is billed per message on top of a monthly fee, and modules like guest passes ($40/month) and resource scheduling ($20/month) are charged separately. Memberley’s modules are flat-priced and free for your entire first year, and QuickBooks and Mailchimp sync are built in — no meters.",
   },
   {
     title: "Built this decade",
@@ -142,7 +167,7 @@ const builtInExtras: {
 }[] = [
   {
     title: "Gate check-in & guest passes",
-    desc: "QR check-in at the front desk, with guest passes that auto-charge the member’s card on file.",
+    desc: "QR check-in at the front desk, with guest passes that auto-charge the member’s card on file — one flat yearly module, not a separate $40 a month.",
     icon: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
   },
   {
@@ -171,28 +196,37 @@ const builtInExtras: {
     icon: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
   },
   {
-    title: "Family & joint access",
-    desc: "Invite one adult family member to share the membership with their own login. Either person can manage family details, bookings, registrations, and payments.",
-    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    title: "Residency rules",
+    desc: "Keep a tier to residents only: each household’s address is checked against your ZIP codes and streets, with one household per address.",
+    icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    badge: "New",
   },
 ];
 
 const faqs = [
   {
     q: "Is Memberley a good ClubExpress alternative for pools and clubs?",
-    a: "Yes — especially for clubs with a physical facility. Memberley covers online dues with auto-renewal, seasonal tiers, guest passes, QR gate check-in, reservations, waivers, and built-in email and SMS. ClubExpress is broad general-purpose club software, but facility operations like gate check-in and guest passes aren’t part of its published feature set, and several of its modules carry separate fees.",
+    a: "Yes — especially for clubs with a physical facility. Memberley covers online dues with auto-renewal, seasonal tiers, guest passes, QR gate check-in, reservations, waivers, and built-in email and SMS. ClubExpress is broad general-purpose club software: it sells guest passes as a $40/month module and resource scheduling as a $20/month one, where Memberley’s modules are flat-priced by the year and free for your first.",
   },
   {
     q: "How does pricing compare to ClubExpress?",
-    a: "ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $960 to $4,850 and extra fees for modules like QuickBooks sync ($20/month) and texting (2–4¢ per message). Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are flat-priced and free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
+    a: "ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $1,150 to $3,800 and extra fees for modules like QuickBooks sync ($20/month), guest passes ($40/month), and texting (a per-message fee plus a monthly fee). Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are flat-priced and free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
   },
   {
     q: "Where does the money go when members pay?",
-    a: "Into your own Stripe account, typically deposited to your bank in 1–2 business days. ClubExpress processes cards at 2.99% + 20¢ through its own payment system — though, to its credit, it also lets you bring your own merchant account.",
+    a: "Into your own Stripe account, typically deposited to your bank in 1–2 business days. ClubExpress’s Basic processing also pays into a Stripe account you manage, at 2.99% + 30¢ per card payment; its Premium processing runs through ClubExpress at 3.99% + 30¢ and pays out three times a month.",
   },
   {
     q: "Can we keep our existing club website?",
     a: "Yes. Memberley’s member portal embeds into the site you already have, themed to match. ClubExpress hosts your club website on its platform — hosting is included, but your web presence and your operations live with the same vendor.",
+  },
+  {
+    q: "Can Memberley schedule our lifeguards and gate staff?",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. ClubExpress has volunteer sign-up slots with hours tracking; we found no employee shift schedule or time clock in its published features.",
+  },
+  {
+    q: "Can Memberley keep a membership tier to residents only?",
+    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. ClubExpress lets you approve or decline each application yourself, but we found no published rule that checks an address against a service area.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -368,7 +402,7 @@ const faqs = [
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
           * ClubExpress pricing &amp; features as published by ClubExpress
-          (clubexpress.com, 2026). “—” means not advertised by ClubExpress;
+          (clubexpress.com, checked December 2026). “—” means not advertised by ClubExpress;
           verify current terms before relying on them.
         </p>
 
@@ -384,11 +418,12 @@ const faqs = [
           <p class="text-[0.875rem] leading-relaxed text-stone-600">
             ClubExpress is software for general clubs and associations:
             website hosting, blast email, forums, committees, and tech support
-            are included, there’s no long-term contract, and you can bring your
-            own merchant account. The tradeoff is how the fees accumulate — per-member
-            metering, setup and website packages, and separate charges for
-            modules — and that it’s built for associations in general, not for
-            running a pool or club facility day to day.
+            are included, hosting is billed month to month, and its Basic
+            processing pays into your own Stripe account. The tradeoff is how
+            the fees accumulate — per-member metering, setup and website
+            packages, and separate charges for modules — and that it’s built
+            for associations in general, with facility tools like guest passes
+            and scheduling sold as add-ons.
           </p>
         </div>
       </div>

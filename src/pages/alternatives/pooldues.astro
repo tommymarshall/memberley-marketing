@@ -21,8 +21,9 @@ import {
 } from "../../config/ui";
 
 // ── Head-to-head ─────────────────────────────────────────────────────────────
-// Competitor details as published on pooldues.com (2026). Re-verify before
-// publishing — comparative claims must stay truthful.
+// Competitor details as published on pooldues.com and pooldueshelp.com,
+// re-verified 2026-12-06. Re-verify before publishing — comparative claims
+// must stay truthful.
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (not advertised).
 type Cell = string | boolean | null;
 
@@ -47,20 +48,25 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
     memberley: true,
     competitor: false,
   },
+  // pooldues.com/communications-1: "All mail is white-labeled"; the club site
+  // is one PoolDues builds and hosts on the club's domain (2026-12).
   {
     label: "White-label branding on portal & emails",
     memberley: true,
-    competitor: null,
+    competitor: "White-labeled email · PoolDues-hosted site",
   },
   {
     label: "Built-in email broadcasts & member segments",
     memberley: true,
     competitor: true,
   },
+  // pooldues.com pricing: "SMS Texting coming in 2027"; overview: "Text message
+  // alerts are planned for 2027" (2026-12). One older front-desk page still
+  // says "text or email alerts".
   {
     label: "SMS broadcasts & one-to-one texts",
     memberley: true,
-    competitor: "Opt-in alerts",
+    competitor: "Announced for 2027",
   },
   {
     label: "QuickBooks & Mailchimp integrations",
@@ -68,24 +74,41 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
     competitor: "Mailchimp · QB export",
   },
   { label: "Classes, lessons & programs", memberley: true, competitor: true },
+  // Guest waivers (QR / emailed link), "Waivers / Addendum to Terms" and
+  // member-only documents per pooldueshelp.com (2026-12). No annual expiry or
+  // signed-PDF export found: "Waivers do not expire".
   {
     label: "Digital waivers & document library",
-    memberley: true,
-    competitor: null,
+    memberley: "E-signed · annual expiry · signed PDFs",
+    competitor: "Guest waivers · terms · documents",
   },
   { label: "Free white-glove migration", memberley: true, competitor: true },
   { label: "Online dues & auto-renewal", memberley: true, competitor: true },
-  // Initiation fees per pooldueshelp.com "Annual Dues vs Initiation Fees" (2026-08); no tenure-based or special-assessment billing found — re-verify before publishing.
+  // pooldues.com overview "One-Time Assessments by Membership Tier" and
+  // pooldueshelp.com "assessment-product" / "initiation-fees" (initiation can
+  // be split into yearly installments), 2026-12. No charge that depends on
+  // years of membership found — re-verify before publishing.
   {
     label: "Capital fees & special assessments",
     memberley: "Tenure-based · one-time · initiation",
-    competitor: "Initiation fee at signup",
+    competitor: "Initiation fee · one-time assessments",
   },
-  // PoolDues "Shift Module" (volunteers and paid staff, staff toggle on a member record, job-restricted shift calendars, "Auto-Create Shifts", "Totaling Worker Time" report; no punch clock or payroll export), included in the $1,999/yr price, as researched in app plan 023 (2026-09-28) — re-verify before publishing.
+  // PoolDues Shift Module per pooldues.com overview and pooldueshelp.com
+  // (2026-12): volunteer and staff shifts, optional swaps and dropouts, clock
+  // in/out on the front-desk iPad, shift totals with CSV export. No time-off
+  // requests, pay rates or payroll export found — re-verify before publishing.
   {
     label: "Staff scheduling",
-    memberley: "Shifts · staff front desk · no worker-time totals yet",
-    competitor: "Volunteer & staff shifts · worker-time totals",
+    memberley: "Shifts · time off · cover & swaps · time clock",
+    competitor: "Volunteer & staff shifts · swaps · time clock",
+  },
+  // PoolDues keeps a Resident / Non-Resident tag for reports and email that
+  // has "no affect on a member's access" (pooldueshelp.com "member-insights-2",
+  // 2026-12); no address or ZIP check on a membership type found.
+  {
+    label: "Residents-only tiers checked by address",
+    memberley: "ZIP & street rules · one household per address",
+    competitor: "Resident tag for reporting",
   },
   {
     label: "Guest passes & member check-in",
@@ -114,7 +137,7 @@ const reasons = [
   },
   {
     title: "Comms & integrations built in",
-    body: "PoolDues includes mass email and PayPal-to-QuickBooks export, but Memberley adds open and bounce tracking, SMS broadcasts and one-to-one texts, and native QuickBooks and Mailchimp sync — no separate newsletter or accounting workflow.",
+    body: "PoolDues includes mass email and a PayPal-to-QuickBooks link, and says texting is coming in 2027. Memberley sends SMS broadcasts and one-to-one texts today, with native QuickBooks and Mailchimp sync — no separate newsletter or accounting workflow.",
   },
 ];
 
@@ -151,9 +174,10 @@ const builtInExtras: {
     icon: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
   },
   {
-    title: "Family & joint access",
-    desc: "Invite one adult family member to share the membership with their own login. Either person can manage family details, bookings, registrations, and payments.",
-    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    title: "Residency rules",
+    desc: "Keep a tier to residents only: each household’s address is checked against your ZIP codes and streets, with one household per address.",
+    icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    badge: "New",
   },
 ];
 
@@ -164,7 +188,7 @@ const faqs = [
   },
   {
     q: "Do members have to pay through PayPal?",
-    a: "No. Memberley uses Stripe Connect — you link your own Stripe account and members pay with any card, Apple Pay, or Google Pay. Payouts typically deposit to your bank in 1–2 business days, with no middleman holding your dues.",
+    a: "No. Memberley uses Stripe Connect — you link your own Stripe account and members pay with any card, Apple Pay, or Google Pay. Payouts typically deposit to your bank in 1–2 business days, with no PayPal balance to move out first.",
   },
   {
     q: "Do we have to move our website to Memberley?",
@@ -176,11 +200,15 @@ const faqs = [
   },
   {
     q: "Can Memberley bill our capital contribution and initiation fee?",
-    a: "Yes. The Assessments & Capital Fees module ($150/yr, free your first year) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. PoolDues collects initiation fees at signup; the recurring, tenure-based part is what boards usually track by hand today.",
+    a: "Yes. The Assessments & Capital Fees module ($150/yr, free your first year) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. PoolDues bills initiation fees, in installments if you like, and one-time assessments by membership tier; the recurring, tenure-based part is what boards usually track by hand today.",
   },
   {
     q: "Can Memberley schedule our lifeguards and gate staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, can say they can’t make a shift, and — with Front Desk & Check-in or Point of Sale — can work the front desk. PoolDues’s Shift Module is included in its $1,999/yr price, covers volunteers as well as paid staff, and totals worker time in a report; Memberley doesn’t total hours or have a time clock yet.",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. PoolDues’s Shift Module is part of its flat yearly price, covers volunteers as well as paid staff, and has shift swaps and a time clock on the front-desk iPad; Memberley’s schedule is for paid staff, not member volunteers.",
+  },
+  {
+    q: "Can Memberley keep a membership tier to residents only?",
+    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. PoolDues tags a household as resident or non-resident for reports and email; the tag doesn’t check the address.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -356,7 +384,8 @@ const faqs = [
         <p
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
-          * PoolDues pricing &amp; features as published on pooldues.com (2026).
+          * PoolDues pricing &amp; features as published on pooldues.com
+          (checked December 2026).
           “—” means not advertised by PoolDues; verify current terms before
           relying on them.
         </p>
