@@ -5,6 +5,7 @@ const outputDirectory = new URL('../dist/', import.meta.url);
 const pagePaths = [
     'index.html',
     'help/index.html',
+    'security/index.html',
     'privacy/index.html',
     'terms/index.html',
     'alternatives/member-splash/index.html',
@@ -68,6 +69,12 @@ for (const { pagePath, html } of pages) {
         /support@memberley\.com/,
         `${pagePath} must point at tommy@memberley.com, not the retired support@ address`,
     );
+
+    // A board checking Memberley out has to be able to reach these from
+    // wherever they land.
+    for (const path of ['/security', '/privacy', '/terms']) {
+        assert.ok(html.includes(`href="${path}"`), `${pagePath} must link to ${path}`);
+    }
 
     // A slow or hung vendor must never hold up the page: a plain stylesheet link
     // to fonts.googleapis.com blanked it until Google answered, and a deferred
@@ -227,6 +234,20 @@ assert.match(
     helpPage,
     /Open the live demo/,
     'Help FAQ about the demo must link straight to it',
+);
+
+assert.match(
+    helpPage,
+    /Read the Security page/,
+    'Help FAQ about protecting member data must link to the Security page',
+);
+
+const securityPage = pages.find(({ pagePath }) => pagePath === 'security/index.html')?.html ?? '';
+
+assert.doesNotMatch(
+    securityPage,
+    /\b(uptime|SLA)\b/i,
+    'Security page must not promise uptime or an SLA',
 );
 
 const courtReservePage =
