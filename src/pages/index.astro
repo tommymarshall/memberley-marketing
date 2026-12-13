@@ -7,7 +7,6 @@ import {
   APP_URL,
   CONTACT_EMAIL,
   DEMO_LOGIN_URL,
-  DOCS_URL,
   SIGNUP_URL,
   TRIAL_CTA_LABEL,
   TRIAL_TERMS,
@@ -314,19 +313,44 @@ function formatFee(value: number): string {
         >
           <div class="relative z-10 max-w-[40rem]">
             <a
-              href={`${DOCS_URL}/settings/service-area/`}
-              data-marketing-event="announcement_clicked"
+              href="/security#sensitive-details"
+              data-marketing-event="security_clicked"
               data-marketing-location="hero"
               class="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-brand-900/12 bg-white/72 py-1 pr-3.5 pl-1 shadow-[0_1px_0_rgb(255_255_255/.8)_inset] backdrop-blur-sm transition hover:border-brand-900/24 hover:bg-white"
             >
               <span
-                class="shrink-0 rounded-full bg-brand-600 px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-white uppercase"
-                >New</span
+                class="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-600 px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-white uppercase"
               >
+                <svg
+                  class="size-3"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="3"
+                    y="7"
+                    width="10"
+                    height="7"
+                    rx="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"></rect>
+                  <path
+                    d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"></path>
+                </svg>
+                Security
+              </span>
               <span class="min-w-0 text-[0.8125rem] leading-snug text-stone-700">
-                <span class="font-semibold text-stone-900">Residency rules</span>
+                <span class="font-semibold text-stone-900"
+                  >AES-256 encryption<span class="hidden sm:inline">
+                    for sensitive fields</span
+                  ></span
+                >
                 <span class="hidden sm:inline">
-                  · keep resident pricing for your neighborhood</span
+                  · see how we protect member data</span
                 >
               </span>
               <span
@@ -369,46 +393,6 @@ function formatFee(value: number): string {
                 {TRIAL_CTA_LABEL}
               </a>
             </div>
-            <a
-              href="/security#sensitive-details"
-              data-marketing-event="security_clicked"
-              data-marketing-location="hero"
-              class="group mt-5 inline-flex max-w-full items-start gap-2 text-[0.875rem] leading-snug text-stone-700 transition hover:text-stone-950"
-            >
-              <svg
-                class="mt-0.5 size-4 shrink-0 text-brand-700"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect
-                  x="3"
-                  y="7"
-                  width="10"
-                  height="7"
-                  rx="1.5"
-                  stroke="currentColor"
-                  stroke-width="1.4"></rect>
-                <path
-                  d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  stroke-linecap="round"></path>
-              </svg>
-              <span>
-                Fields you mark sensitive are encrypted with <span
-                  class="whitespace-nowrap">AES-256.</span>
-                <span
-                  class="font-semibold text-stone-900 underline decoration-stone-950/25 underline-offset-4 group-hover:decoration-stone-950/60"
-                  >See how we protect member data</span
-                >
-                <span
-                  aria-hidden="true"
-                  class="inline-block transition group-hover:translate-x-0.5 motion-reduce:transform-none"
-                  >→</span
-                >
-              </span>
-            </a>
             <ul
               class="hero-facts mt-5 font-mono text-[0.6875rem] tracking-[0.04em] text-stone-500"
             >
