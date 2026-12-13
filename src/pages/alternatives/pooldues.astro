@@ -27,7 +27,13 @@ import {
 // Cell types: string = literal · true = ✓ · false = ✕ · null = — (not advertised).
 type Cell = string | boolean | null;
 
-const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
+const rows: {
+  label: string;
+  memberley: Cell;
+  competitor: Cell;
+  highlight?: boolean;
+  link?: { href: string; label: string };
+}[] = [
   {
     label: "Starting price",
     memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
@@ -42,6 +48,17 @@ const rows: { label: string; memberley: Cell; competitor: Cell }[] = [
     label: "Payments",
     memberley: "Your own Stripe · 1–2 day payouts",
     competitor: "PayPal",
+  },
+  // Memberley: custom fields marked sensitive use Laravel's encrypted cast
+  // (AES-256-CBC, config/app.php cipher) — see /security#sensitive-details.
+  // No field-level or sensitive-field encryption found on pooldues.com or its
+  // help pages (searched 2026-12-13). Re-verify before publishing.
+  {
+    label: "Sensitive custom fields encrypted (AES-256)",
+    memberley: true,
+    competitor: "No field encryption published",
+    highlight: true,
+    link: { href: "/security#sensitive-details", label: "How it works" },
   },
   {
     label: "Keep the website you already have (portal embeds)",
@@ -331,9 +348,23 @@ const faqs = [
             <tbody>
               {
                 rows.map((row) => (
-                  <tr class="border-b border-stone-950/5 last:border-0">
+                  <tr
+                    class={`border-b border-stone-950/5 last:border-0 ${row.highlight ? "bg-brand-600/[0.06] shadow-[inset_3px_0_0_var(--color-brand-600)]" : ""}`}
+                  >
                     <th class="p-3 align-middle text-[0.8125rem] font-medium text-stone-700 sm:p-4">
-                      {row.label}
+                      {row.highlight ? (
+                        <span class="text-stone-950">{row.label}</span>
+                      ) : (
+                        row.label
+                      )}
+                      {row.link && (
+                        <a
+                          href={row.link.href}
+                          class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
+                        >
+                          {row.link.label} <span aria-hidden="true">→</span>
+                        </a>
+                      )}
                     </th>
                     {[row.memberley, row.competitor].map((cell, i) => (
                       <td
