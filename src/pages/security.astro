@@ -1,6 +1,6 @@
 ---
 /*
- * Security page. Every answer below was checked against the app code
+ * Security page. Original answers were checked against the app code
  * (memberley-app main at 93512bee) and against privacy.astro / terms.astro on
  * 2026-12-11. It must never promise more than those two pages or the code do.
  * When a control, retention setting, or service provider changes, update the
@@ -53,7 +53,7 @@ import {
   secondaryButtonOnDark,
 } from "../config/ui";
 
-const lastReviewed = "December 13, 2026";
+const lastReviewed = "December 15, 2026";
 
 type Answer = {
   q: string;
@@ -65,6 +65,33 @@ type Answer = {
 type Group = { id: string; title: string; answers: Answer[] };
 
 const groups: Group[] = [
+  {
+    id: "security-review",
+    title: "Security reviews",
+    answers: [
+      {
+        q: "Can you work with our IT committee?",
+        a: "Yes. Send Tommy your questionnaire or the decisions your board needs to make. He built Memberley and can walk you through questions like who can export a roster, what front desk staff can see and how we keep clubs’ records separate.",
+        link: {
+          href: `mailto:${CONTACT_EMAIL}?subject=Security%20review`,
+          label: "Send Tommy a security questionnaire",
+        },
+      },
+      {
+        q: "Has Memberley had an independent penetration test?",
+        a: "We haven’t completed an independent penetration test yet. If your club needs one, we can help arrange it with an independent firm, including one you recommend. Tell us what you need the assessment to cover and what evidence your board needs afterward.",
+        link: {
+          href: `mailto:${CONTACT_EMAIL}?subject=Independent%20penetration%20test`,
+          label: "Discuss an independent test",
+        },
+      },
+      {
+        q: "How would the test work?",
+        a: "Before testing, we’d agree in writing on the scope, timing and results we can share. We’d use a separate environment with fictional clubs and sample households so the reviewer could assess staff permissions and separation between clubs without using real member data. We’d also agree on how to document fixes and verify them with the reviewer.",
+        link: { href: "/terms#s-07", label: "Rules for security research" },
+      },
+    ],
+  },
   {
     id: "payments",
     title: "Payments",
@@ -127,7 +154,7 @@ const groups: Group[] = [
       },
       {
         q: "Could another club see our members?",
-        a: "No. Every record belongs to one organization and the app checks that on each request: asking for another club’s record returns “not found,” the same as a record that doesn’t exist. A dedicated set of automated tests attempts exactly that across members, payments, documents, reservations, and more. Clubs share the same infrastructure; the separation is enforced by the application, not by separate databases. A person who belongs to two clubs has one login, and each club sees only its own membership records for them.",
+        a: "Clubs share infrastructure and a database. Memberley checks which club a record belongs to and what the signed-in person can do there. Someone who belongs to two clubs can use one login, but each club sees only its own membership records. Our automated tests check that these boundaries hold for member records, payments, documents and reservations.",
       },
       {
         q: "Can Memberley staff get into our account?",
@@ -203,7 +230,7 @@ const groups: Group[] = [
       },
       {
         q: "How much could a restore lose?",
-        a: "Backups run once a night, so restoring from one could lose up to a day of changes. Payment records also exist independently in your club’s Stripe account. Backups are for disaster recovery: we restore one to recover from a failure, not to bring back a single deleted record.",
+        a: "A restore brings the database back to the last successful backup. With nightly backups, that can mean losing a day of changes, or more if a backup failed. Your club’s Stripe account also keeps payment records. We use backups for disaster recovery. For individual deletions, check Trash first.",
       },
       {
         q: "What isn’t in the nightly backup?",
@@ -248,15 +275,15 @@ const groups: Group[] = [
     answers: [
       {
         q: "How are changes reviewed and tested?",
-        a: "Every change is reviewed before it is deployed, and it runs through more than 9,000 automated tests first, including browser tests, type checks, and a suite that tries to cross the boundary between clubs. A release goes to production only after all of it passes.",
+        a: "We review changes before deployment. Our automated checks include browser tests, type checks and tests for access across clubs. We also test what each role can do, whether a password change signs out other sessions and who can view member activity.",
       },
       {
         q: "How do you keep up with security updates?",
-        a: "The open-source software Memberley is built on is monitored automatically. When a security fix is published for any of it, we are alerted and an update is prepared for review, and we apply security updates promptly.",
+        a: "We use GitHub Dependabot to flag known vulnerabilities in our dependencies and propose security updates for review.",
       },
       {
         q: "How do you watch for problems?",
-        a: "Error and performance monitoring runs on every request. It does not capture what people type into forms, and cookies and authorization headers are redacted before anything is recorded.",
+        a: "We use Laravel Nightwatch to monitor errors and performance. We also log failed sign-ins and lockouts and monitor for repeated attempts to access records across clubs.",
       },
       {
         q: "Where is Memberley hosted?",
@@ -269,12 +296,12 @@ const groups: Group[] = [
     title: "Compliance",
     answers: [
       {
-        q: "Is Memberley SOC 2 or ISO 27001 certified?",
-        a: "No. Memberley is a small company and has not been through a SOC 2 or ISO 27001 audit or an outside penetration test. What we can offer instead is this page, the commitments in our Terms, and direct answers to your own questionnaire.",
+        q: "Does Memberley have a SOC 2 report or ISO 27001 certification?",
+        a: "We haven’t completed a SOC 2 examination or obtained ISO 27001 certification. We can answer your security questionnaire and explain which safeguards are covered by our Terms.",
       },
       {
-        q: "Is Memberley PCI compliant?",
-        a: "Card data is handled by Stripe, a PCI DSS Level 1 service provider, and never reaches our servers. That keeps Memberley out of the path card numbers travel.",
+        q: "What does Stripe’s PCI compliance cover?",
+        a: "Stripe is a PCI DSS Level 1 service provider. Members enter card details directly into Stripe’s payment fields. Stripe’s certification covers Stripe’s services. Your club can check its own PCI requirements in the Stripe Dashboard.",
       },
       {
         q: "Can we store health records covered by HIPAA?",
@@ -298,7 +325,7 @@ const groups: Group[] = [
     answers: [
       {
         q: "How do I report a vulnerability?",
-        a: `Email ${CONTACT_EMAIL} with the subject line “Security.” We welcome good-faith research and will not pursue action against researchers who follow the guidelines in our Terms.`,
+        a: `Email ${CONTACT_EMAIL} with the subject line “Security.” Please leave out passwords, tokens and personal information. We welcome good-faith research and will not pursue action against researchers who follow the guidelines in our Terms.`,
         link: { href: "/terms#s-07", label: "Responsible disclosure guidelines" },
       },
       {
@@ -331,10 +358,8 @@ const groups: Group[] = [
           <p
             class="mt-6 max-w-[54ch] text-[1.0625rem] leading-relaxed text-pretty text-stone-600"
           >
-            Your roster, your members’ payment methods, and your families’
-            details are the club’s system of record. This page says plainly
-            what we do to protect them and what we don’t do yet. The binding
-            versions are our
+            See who can access member records, how payments work and what
+            a backup can recover. For our commitments in writing, read our
             <a
               href="/privacy"
               class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900"
@@ -345,7 +370,12 @@ const groups: Group[] = [
               href="/terms"
               class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900"
               >Terms of Use</a
-            >; this is the readable one.
+            >.
+          </p>
+          <p class="mt-5 text-stone-600">
+            <a href="#security-review" class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900">Request a security review</a>
+            <span aria-hidden="true"> · </span>
+            <a href="#reporting" class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900">Report a vulnerability</a>
           </p>
           <div
             class="mt-8 font-mono text-[0.75rem] tracking-wide text-stone-500 uppercase"
@@ -386,11 +416,10 @@ const groups: Group[] = [
                       {item.competitorCallout && (
                         <aside class="mt-6 rounded-lg border border-brand-900/15 bg-brand-600/[0.06] p-5 shadow-[inset_3px_0_0_var(--color-brand-600)]">
                           <p class="font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-brand-800 uppercase">
-                            Only in Memberley
+                            Custom field comparison
                           </p>
                           <p class="mt-2 text-[1rem] font-semibold text-stone-900">
-                            None of the alternatives advertise field
-                            encryption.
+                            How does field encryption compare?
                           </p>
                           <p class="mt-2 text-[0.9375rem] leading-relaxed text-stone-600">
                             We checked the public websites and help centers of
