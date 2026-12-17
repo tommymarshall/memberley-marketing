@@ -244,11 +244,21 @@ assert.match(
 
 const securityPage = pages.find(({ pagePath }) => pagePath === 'security/index.html')?.html ?? '';
 
-assert.doesNotMatch(
+// The Security page summarizes a contractual promise, so the number may only
+// change in both places at once.
+for (const [name, html] of [['Security page', securityPage], ['Terms', termsPage]]) {
+    assert.deepEqual(
+        [...new Set(html.match(/\b99\.\d+%/g) ?? [])],
+        ['99.95%'],
+        `${name} must state the 99.95% uptime commitment and no other figure`,
+    );
+}
+assert.match(
     securityPage,
-    /\b(uptime|SLA)\b/i,
-    'Security page must not promise uptime or an SLA',
+    /href="\/terms#s-04"/,
+    'Security page must link the uptime promise to its binding terms',
 );
+assert.match(termsPage, /id="s-04"/, 'Terms must keep the anchor the uptime promise links to');
 
 const courtReservePage =
     pages.find(({ pagePath }) => pagePath === 'alternatives/courtreserve/index.html')?.html ?? '';
