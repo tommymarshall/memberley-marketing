@@ -106,13 +106,13 @@ const rows: {
   {
     label: "QuickBooks & Mailchimp integrations",
     memberley: true,
-    competitor: "Mailchimp · QB via CSV",
+    competitor: "Mailchimp only",
   },
   { label: "Classes, lessons & programs", memberley: true, competitor: true },
   {
     label: "Online dues & auto-renewal",
     memberley: true,
-    competitor: "Installments · auto-renew coming soon",
+    competitor: "Installments",
   },
   // Equity (bond / capital) and initiation fee types, required assessment
   // products and installments per support.membersplash.com articles 9146333,
@@ -121,7 +121,7 @@ const rows: {
   {
     label: "Capital fees & special assessments",
     memberley: "Tenure-based · one-time · initiation",
-    competitor: "Bond & initiation fees · assessments",
+    competitor: "No special rules",
   },
   // Staff scheduler on both plans per membersplash.com/pricing-comparison;
   // shifts, time off, time clock with CSV / Excel export per "Staffing –
@@ -129,17 +129,22 @@ const rows: {
   // support article 17459942 (2026-10) — re-verify before publishing.
   {
     label: "Staff scheduling",
-    memberley: "Shifts · time off · cover & swaps · time clock",
-    competitor: "Shifts · time off · swaps · time clock",
+    memberley: "Shifts · time off · cover & swaps · time clock · Timesheets · Mark paid",
+    competitor: "Minimal support",
   },
   // "Geofence Form Field": a boundary drawn on a map checks the address typed
   // on an application form and can switch resident / non-resident fees
   // (support article 12753533, modified 2026-11-27). No ZIP or street lists
   // and no one-per-address rule found.
   {
-    label: "Residents-only tiers checked by address",
+    label: "Residency checks at signup",
     memberley: "ZIP & street rules · one household per address",
-    competitor: "Map boundary check on the form",
+    competitor: "No verification after saved",
+  },
+  {
+    label: "Residency checks after an address change",
+    memberley: "Rechecks the household’s new address against club rules",
+    competitor: "No address lock or recheck in account settings",
   },
   { label: "Guest passes & QR check-in", memberley: true, competitor: true },
   { label: "Waitlist automation", memberley: true, competitor: true },
@@ -241,11 +246,11 @@ const faqs = [
   },
   {
     q: "Can Memberley schedule our lifeguards and gate staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. Member Splash’s staff scheduler is included in both of its plans and covers the same ground, including shift trades and a time clock with an export.",
+    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. Both Member Splash plans include basic staff scheduling.",
   },
   {
-    q: "Can Memberley keep a membership tier to residents only?",
-    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. Member Splash checks the address on an application form against a boundary you draw on a map and can show residents and non-residents different fees.",
+    q: "What happens if a member changes their address after signup?",
+    a: "Member Splash uses Gravity Forms to check the address an applicant enters and can show a resident fee on that form. The form does not lock the household address or recheck residency when a member edits it in account settings. Memberley’s Residency Rules module ($200/yr, free your first year) checks the new address against your club’s ZIP codes and streets. If the household moves outside your area, its current membership continues and your club can review its eligibility at renewal.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -433,8 +438,11 @@ const faqs = [
           class="mt-4 max-w-[75ch] font-mono text-[0.75rem] tracking-wide text-stone-500"
         >
           * Member Splash pricing &amp; features as published on
-          membersplash.com (checked December 2026). “—” means not advertised by Member Splash;
-          verify current terms before relying on them.
+          membersplash.com (checked December 2026). Member Splash documents its
+          signup check in its <a
+            class="underline"
+            href="https://www.membersplash.com/faster-smarter-club-registrations-automate-residency-with-geofence-maps/"
+          >Gravity Forms geofence guide</a>.
         </p>
 
         <!-- Fair-play note -->
