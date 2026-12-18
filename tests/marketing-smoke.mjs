@@ -47,6 +47,11 @@ for (const { pagePath, html } of pages) {
         /Built in Northern Virginia for the clubs that bring neighbors together\./,
         `${pagePath} must use the shared footer`,
     );
+    assert.match(
+        html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '',
+        /<a\b[^>]*href="https:\/\/memberley-status\.laravel\.cloud\/"[^>]*>\s*Status\s*<\/a>/,
+        `${pagePath} must link to Memberley Status in the footer`,
+    );
     assert.doesNotMatch(html, /14-day/, `${pagePath} still contains old trial copy`);
     assert.match(
         html,

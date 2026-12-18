@@ -24,6 +24,7 @@ export const DEMO_URL = "https://demo.memberley.com";
 // APP_URL.
 export const DEMO_LOGIN_URL = `${DEMO_URL}/demo/login`;
 export const DOCS_URL = "https://docs.memberley.com";
+export const STATUS_URL = "https://memberley-status.laravel.cloud/";
 export const CONTACT_EMAIL = "tommy@memberley.com";
 
 // The one label every trial CTA uses (header, hero, pricing cards, footer,
