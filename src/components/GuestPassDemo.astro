@@ -34,6 +34,7 @@ import { primaryButton } from "../config/ui";
 <dialog
   id="guest-pass-dialog"
   aria-labelledby="guest-pass-title"
+  closedby="any"
   class="m-auto w-[min(96vw,1280px)] rounded-xl bg-stone-950 text-white shadow-2xl backdrop:bg-stone-950/80"
 >
   <form method="dialog" class="flex items-center justify-between py-1 pr-2 pl-5">
@@ -71,8 +72,5 @@ import { primaryButton } from "../config/ui";
       video.play().catch(() => {});
     });
     dialog.addEventListener("close", () => video.pause());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
   }
 </script>
