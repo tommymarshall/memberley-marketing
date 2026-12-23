@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 
 const outputDirectory = new URL('../dist/', import.meta.url);
 const pagePaths = [
@@ -150,6 +150,13 @@ assert.match(
     'Homepage must use the transparent MacBook product hero',
 );
 assert.match(homepage, /\/product\/payments\.webp/, 'Homepage must include product proof');
+const guestPassVideo = 'product/guest-passes.mp4';
+assert.ok(homepage.includes(`href="/${guestPassVideo}"`), 'Guest pass demo must work without JavaScript');
+assert.ok((await stat(new URL(guestPassVideo, outputDirectory))).size > 0, 'Build must ship the guest pass video');
+const player = homepage.match(/<video\b[^>]*>/)?.[0] ?? '';
+assert.match(player, /\bcontrols\b/, 'The walkthrough must have playback controls');
+assert.match(player, /preload="none"/, 'The walkthrough must not preload on page load');
+assert.doesNotMatch(player, /\bautoplay\b/, 'Playback must be user-initiated');
 assert.match(
     homepage,
     /\/hero-macbook-768\.webp 768w/,
