@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Testimonials from "../components/Testimonials.astro";
+import GuestPassDemo from "../components/GuestPassDemo.astro";
 import {
   APP_URL,
   CONTACT_EMAIL,
@@ -559,22 +560,7 @@ function formatFee(value: number): string {
                 already moving through the gate.
               </p>
             </div>
-            <div
-              class="browser-frame lg:order-first"
-              data-reveal
-              style="--reveal-delay:90ms"
-            >
-              <div class="browser-chrome"><span></span></div>
-              <img
-                src="/product/check-in.webp"
-                alt="Memberley front desk showing live member check-ins"
-                width="2880"
-                height="1800"
-                loading="lazy"
-                decoding="async"
-                class="block aspect-[16/10] w-full object-cover object-left-top"
-              />
-            </div>
+            <GuestPassDemo />
           </div>
 
           <div
