@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 
 const outputDirectory = new URL('../dist/', import.meta.url);
+const workflowHub = 'https://docs.memberley.com/workflows/';
 const pagePaths = [
     'index.html',
     'help/index.html',
@@ -47,10 +48,15 @@ for (const { pagePath, html } of pages) {
         /Built in Northern Virginia for the clubs that bring neighbors together\./,
         `${pagePath} must use the shared footer`,
     );
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
     assert.match(
-        html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '',
+        footer,
         /<a\b[^>]*href="https:\/\/memberley-status\.laravel\.cloud\/"[^>]*>\s*Status\s*<\/a>/,
         `${pagePath} must link to Memberley Status in the footer`,
+    );
+    assert.ok(
+        footer.includes(`href="${workflowHub}"`),
+        `${pagePath} must link to the workflow directory in the footer`,
     );
     assert.doesNotMatch(html, /14-day/, `${pagePath} still contains old trial copy`);
     assert.match(
@@ -242,6 +248,24 @@ assert.match(
 );
 
 const helpPage = pages.find(({ pagePath }) => pagePath === 'help/index.html')?.html ?? '';
+
+// Footer links and FAQ structured data shouldn't pass for in-page discovery.
+for (const [name, html, contextual] of [
+    ['Homepage', homepage, ['offline-payments', 'guest-passes', 'lifeguard-schedule']],
+    ['Help', helpPage, ['special-assessment', 'annual-renewals']],
+]) {
+    const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? '';
+    const links = Array.from(main.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), (match) => match[1]);
+    assert.ok(links.includes(workflowHub), `${name} must link to the workflow directory in its content`);
+    for (const slug of ['swim-lessons', 'beach-passes', 'extended-season', ...contextual]) {
+        assert.ok(links.includes(`${workflowHub}${slug}/`), `${name} must link directly to ${slug}`);
+    }
+}
+assert.match(
+    helpPage,
+    /doesn’t automatically grant access or extend a membership/,
+    'Help must distinguish a paid season add-on from automatic access',
+);
 
 assert.match(helpPage, /Email Tommy/, 'Help CTA must name the person who answers');
 assert.match(
