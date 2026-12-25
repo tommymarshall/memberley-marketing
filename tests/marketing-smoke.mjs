@@ -94,6 +94,12 @@ for (const { pagePath, html } of pages) {
     for (const script of outsideNoscript.match(/<script\b[^>]*\bsrc="https?:\/\/[^"]*"[^>]*>/g) ?? []) {
         assert.match(script, /\basync\b/, `${pagePath} loads a third-party script that is not async: ${script}`);
     }
+    if (process.env.PUBLIC_MEMBERLEY_PREVIEW === 'true') {
+        assert.match(html, /noindex,nofollow/);
+        assert.doesNotMatch(html, /ghostchat\.dev|connect\.facebook\.net|googletagmanager\.com|posthog\.init/);
+        continue;
+    }
+    assert.doesNotMatch(html, /Customize preview|memberley-summer\.zip|noindex,nofollow/);
     assert.match(
         html,
         /window\.addEventListener\('load'[\s\S]*?api\.ghostchat\.dev\/widget\.js/,
@@ -139,16 +145,14 @@ assert.doesNotMatch(
     /One workspace for the whole season/,
     'Homepage must not include the retired season audience strip',
 );
-assert.match(
-    homepage,
-    /min-h-\[3\.5rem\]/,
-    'Homepage comparison cards must reserve a consistent title row',
-);
-assert.match(
-    homepage,
-    /\/hero-macbook[a-z0-9-]*\.webp/,
-    'Homepage must use the transparent MacBook product hero',
-);
+assert.match(homepage, /role="tablist"/, 'Feature tour must be present');
+assert.equal((homepage.match(/role="tab"/g) ?? []).length, 6);
+assert.match(homepage, /src="\/summer\/club.webp"/, 'Club illustration missing');
+assert.match(homepage, /id="volume-slider"/, 'Pricing should include the plan calculator');
+assert.match(homepage, /id="year-two"/, 'Show renewal costs for selected modules');
+for (const image of ['club.webp','club-sm.webp','tote.webp']) {
+    assert.ok((await stat(new URL('summer/' + image, outputDirectory))).size > 0);
+}
 assert.match(homepage, /\/product\/payments\.webp/, 'Homepage must include product proof');
 const guestPassVideo = 'product/guest-passes.mp4';
 assert.ok(homepage.includes(`href="/${guestPassVideo}"`), 'Guest pass demo must work without JavaScript');
@@ -161,7 +165,7 @@ assert.match(player, /preload="none"/, 'The walkthrough must not preload on page
 assert.doesNotMatch(player, /\bautoplay\b/, 'Playback must be user-initiated');
 assert.match(
     homepage,
-    /\/hero-macbook-768\.webp 768w/,
+    /\/summer\/club-sm\.webp 840w/,
     'Homepage hero image must ship responsive sources',
 );
 assert.match(

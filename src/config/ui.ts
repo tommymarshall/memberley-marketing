@@ -4,17 +4,17 @@
 // drifting page by page.
 
 export const eyebrow =
-  "font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-brand-800 uppercase";
+  "font-mono text-[0.78rem] font-semibold tracking-[0.14em] text-brand-800 uppercase";
 
 export const eyebrowOnDark =
-  "font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-brand-300 uppercase";
+  "font-mono text-[0.78rem] font-semibold tracking-[0.14em] text-brand-300 uppercase";
 
-export const display = "font-serif font-semibold tracking-tight";
+export const display = "font-serif font-medium tracking-tight";
 
 const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.875rem] font-semibold transition hover:-translate-y-px motion-reduce:transform-none";
 
-export const primaryButton = `${buttonBase} bg-stone-950 text-white shadow-btn hover:bg-stone-800`;
+export const primaryButton = `${buttonBase} bg-brand-600 text-white shadow-btn hover:bg-brand-700`;
 
 export const secondaryButton = `${buttonBase} border border-stone-950/14 bg-white/72 text-stone-800 shadow-[0_1px_0_rgb(255_255_255/.8)_inset] hover:border-stone-950/24 hover:bg-white`;
 

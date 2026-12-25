@@ -423,7 +423,6 @@ const faqs = [
               class={`group ${primaryButton}`}
             >
               {TRIAL_CTA_LABEL}
-              <span class="transition group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
             </a>
             <a href="#compare" class={secondaryButton}>See the comparison</a>
           </div>
@@ -521,7 +520,7 @@ const faqs = [
 
           <div class="relative flex items-start justify-between gap-5 border-b border-stone-50/12 pb-5">
             <div>
-              <div class="font-mono text-[0.625rem] tracking-[0.12em] text-brand-400 uppercase">
+              <div class="font-mono text-[0.78rem] tracking-[0.12em] text-brand-400 uppercase">
                 Class offering
               </div>
               <h3 class="mt-2 text-[1.35rem] font-semibold tracking-[-0.025em] text-stone-50">
@@ -570,7 +569,7 @@ const faqs = [
 
             <div class="sm:w-44">
               <div class="rounded-[0.85rem] bg-stone-50 p-4 text-stone-950 shadow-btn">
-                <div class="font-mono text-[0.625rem] tracking-wide text-brand-800 uppercase">
+                <div class="font-mono text-[0.78rem] tracking-wide text-brand-800 uppercase">
                   One click
                 </div>
                 <div class="mt-2 text-[1.65rem] font-semibold tracking-[-0.04em]">24</div>
@@ -643,7 +642,7 @@ const faqs = [
                           href={row.link.href}
                           class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
                         >
-                          {row.link.label} <span aria-hidden="true">→</span>
+                          {row.link.label}
                         </a>
                       )}
                     </th>
@@ -1057,7 +1056,7 @@ const faqs = [
             data-marketing-location="alternative_cta"
             class={primaryButtonOnDark}
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
           <a
             href={DEMO_LOGIN_URL}

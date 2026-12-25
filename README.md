@@ -53,3 +53,12 @@ CTAs on this site point to the Laravel app:
 - Create org / signup: `https://app.memberley.com/organization-signup`
 
 Update these in `src/pages/index.astro` (top of frontmatter) if the app URL changes.
+
+## Reviewing the summer design
+
+Run `npm ci`, then `npm run dev`. On the homepage, press **E** or open **Customize preview** in the footer. Settings persist in the current browser. **Export settings** downloads a replacement for `src/config/hero.ts`. Reset local overrides after editing that file.
+
+- Edit the six product panels in `src/config/summer.ts` and the annual plans and add-ons in `src/config/plans.ts`.
+- The Check-in panel plays the Guest Passes & Fees walkthrough. The other five screens support zoom.
+- Shared colors, typography and responsive behavior live in `src/styles/summer.css`. The approved artwork lives in `public/summer/`.
+- Run `npm run verify` for a normal build, or `PUBLIC_MEMBERLEY_PREVIEW=true npm run verify` for an isolated review build. Review mode uses sample prices, disables analytics, chat and session detection, adds noindex, and shows the editor. Leave this variable unset for production.
