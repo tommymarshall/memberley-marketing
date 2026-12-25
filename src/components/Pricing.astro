@@ -1,0 +1,156 @@
+---
+import { starterPlan, communityPlan, communityPriceDollars, modules } from "../config/plans";
+import { SIGNUP_URL, TRIAL_CTA_LABEL } from "../config/site";
+import { ChevronDown } from "lucide-astro";
+---
+
+<section id="pricing" class="pricing block-space">
+  <div class="wrap">
+    <div class="price-intro">
+      <p class="kicker">Annual pricing</p>
+      <h2>What will your club pay?</h2>
+      <p class="body-copy">
+        Both plans include unlimited members, online dues, waitlists, reporting, and free migration. All
+        add-ons are free for the first year.
+      </p>
+    </div>
+    <div
+      class="calculator"
+      data-percent={starterPlan.platformFeePercentage}
+      data-flat={communityPriceDollars}
+    >
+      <div class="amount">
+        <label for="volume">Annual payments through Memberley</label>
+        <div>
+          <span>$</span>
+          <input
+            id="volume"
+            type="number"
+            min="0"
+            max="100000000"
+            step="1"
+            value="35000"
+            inputmode="numeric"
+          />
+        </div>
+      </div>
+      <input
+        aria-label="Annual payments in dollars"
+        id="volume-slider"
+        type="range"
+        min="0"
+        max="150000"
+        step="500"
+        value="35000"
+      />
+      <div class="plans">
+        {[starterPlan, communityPlan].map((plan, i) => (
+          <div class="plan">
+            <h3>{plan.name}</h3>
+            <p>
+              {i === 0
+                ? `${plan.price} upfront + ${plan.platformFeePercentage}% per payment`
+                : `${plan.price} a year with no Memberley payment fee`}
+            </p>
+            <div>
+              <output>
+                {i === 0
+                  ? ((35000 * starterPlan.platformFeePercentage) / 100).toLocaleString("en-US", {
+                      style: "currency",
+                      currency: "USD",
+                      minimumFractionDigits: 0,
+                    })
+                  : communityPlan.price}
+              </output>{" "}
+              <span>/ year</span>
+            </div>
+            <a
+              class="action secondary"
+              href={`${SIGNUP_URL}?plan=${plan.slug}`}
+              data-marketing-event="trial_started"
+              data-marketing-location={`pricing_${plan.slug}`}
+            >
+              {TRIAL_CTA_LABEL}
+            </a>
+          </div>
+        ))}
+      </div>
+      <p id="advice" role="status"></p>
+      <p class="terms">
+        Estimated Memberley fees for year one. Standard Stripe processing fees apply to both plans.
+      </p>
+      <details class="addons">
+        <summary>
+          Choose add-ons for year two <ChevronDown size={20} />
+        </summary>
+        <p>Include the tools you’ll keep after your free year.</p>
+        <div class="options">
+          {modules.map((m) => (
+            <label>
+              <input type="checkbox" value={m.price.replace(/[^0-9]/g, "")} />
+              <span>{m.name}</span>
+              <small>{m.price}</small>
+              <p>{m.description}</p>
+            </label>
+          ))}
+        </div>
+      </details>
+      <p id="year-two" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script>
+  const calc = document.querySelector<HTMLElement>(".calculator")!;
+  const volume = calc.querySelector<HTMLInputElement>("#volume")!;
+  const slider = calc.querySelector<HTMLInputElement>("#volume-slider")!;
+  const percent = Number(calc.dataset.percent),
+    flat = Number(calc.dataset.flat);
+  const money = (n: number) =>
+    n.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    });
+  const plans = [...calc.querySelectorAll<HTMLElement>(".plan")];
+  const addOns = [...calc.querySelectorAll<HTMLInputElement>(".options input")];
+  function recalc() {
+    const total = Math.min(Number(volume.max), Math.max(0, Math.round(Number(volume.value) || 0)));
+    const fees = [Math.round(total * percent) / 100, flat];
+    const diff = Math.round((fees[0] - flat) * 100) / 100;
+    const cost = addOns.reduce((n, x) => n + (x.checked ? Number(x.value) : 0), 0);
+    plans.forEach((p, i) => {
+      const winner = i === 0 ? diff < 0 : diff > 0;
+      p.querySelector("output")!.value = money(fees[i]);
+      p.classList.toggle("chosen", winner);
+      p.querySelector("a")!.className = "action " + (winner ? "primary" : "secondary");
+    });
+    calc.querySelector("#advice")!.textContent =
+      diff === 0
+        ? "Both plans cost the same at this volume."
+        : (diff < 0 ? "Starter" : "Community") + " saves your club " + money(Math.abs(diff)) + " a year.";
+    calc.querySelector("#year-two")!.textContent = cost
+      ? "Year two with " +
+        money(cost) +
+        " in add-ons • Starter " +
+        money(fees[0] + cost) +
+        " / Community " +
+        money(flat + cost)
+      : "";
+  }
+  volume.oninput = () => {
+    const number = Math.min(Number(volume.max), Math.max(0, Number(volume.value)));
+    slider.max = String(Math.max(150000, Math.ceil(number / 50000) * 50000));
+    slider.value = volume.value || "0";
+    recalc();
+  };
+  volume.onchange = () => {
+    volume.value = String(Math.min(Number(volume.max), Math.max(0, Math.round(Number(volume.value) || 0))));
+    recalc();
+  };
+  slider.oninput = () => {
+    volume.value = slider.value;
+    recalc();
+  };
+  addOns.forEach((x) => (x.onchange = recalc));
+  recalc();
+</script>

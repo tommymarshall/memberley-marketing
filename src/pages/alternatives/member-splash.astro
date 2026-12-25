@@ -298,7 +298,6 @@ const faqs = [
               class={`group ${primaryButton}`}
             >
               {TRIAL_CTA_LABEL}
-              <span class="transition group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
             </a>
             <a href="#compare" class={secondaryButton}>See the comparison</a>
           </div>
@@ -387,7 +386,7 @@ const faqs = [
                           href={row.link.href}
                           class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
                         >
-                          {row.link.label} <span aria-hidden="true">→</span>
+                          {row.link.label}
                         </a>
                       )}
                     </th>
@@ -574,7 +573,7 @@ const faqs = [
             data-marketing-location="alternative_cta"
             class={primaryButtonOnDark}
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
           <a
             href={DEMO_LOGIN_URL}
