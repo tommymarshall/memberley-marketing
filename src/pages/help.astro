@@ -77,7 +77,7 @@ const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can our lifeguards and teen staff get their own logins?",
-        a: "Yes, with the Staffing module ($250/yr, free your first year). Invite staff by email or CSV, give them positions like Lifeguard or Gate, and they get their own login with no admin access. You build shifts by facility and position as drafts; staff see nothing until you publish, and then each person gets one email with their shifts. They check My shifts on their phone, get a reminder before each shift, can say they can’t make one before your cutoff, and — with Front Desk & Check-in or Point of Sale — can work the front desk without access to refunds or member contact details. Clubs can invite staff aged 14 to 17 once they confirm a parent or guardian has agreed.",
+        a: "Yes, with the Staffing module (included on Starter, $250/yr on Community after year one). Invite staff by email or CSV, give them positions like Lifeguard or Gate, and they get their own login with no admin access. You build shifts by facility and position as drafts; staff see nothing until you publish, and then each person gets one email with their shifts. They check My shifts on their phone, get a reminder before each shift, can say they can’t make one before your cutoff, and — with Front Desk & Check-in or Point of Sale — can work the front desk without access to refunds or member contact details. Clubs can invite staff aged 14 to 17 once they confirm a parent or guardian has agreed.",
         link: {
           href: `${DOCS_URL}/staffing/staff/`,
           label: "How Staffing works",
@@ -94,23 +94,23 @@ const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What does Memberley cost?",
-        a: `Both plans include unlimited members. Starter has no annual fee and costs ${starterFeePercentage}% of every transaction through Memberley. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Add-ons are free for the first year, then cost $100–$250 each per year. Standard Stripe processing fees apply to both plans.`,
+        a: `Both plans include unlimited members. Starter includes every module for ${starterFeePercentage}% of every transaction through Memberley. There’s no annual fee or extra charge for modules, even after year one. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Community includes all modules for the first year, then each module you keep costs $100–$250 per year. Standard Stripe processing fees apply to both plans.`,
       },
       {
         q: "Which plan should we pick?",
-        a: `If your club processes less than ${breakEven} a year through Memberley, Starter costs less. At ${breakEven}, both plans cost ${communityPlan.price}. Above that amount, Community costs less.`,
+        a: `In year one, Starter costs less below ${breakEven} in annual transactions. At ${breakEven}, both plans cost ${communityPlan.price}. Above that amount, Community costs less in year one. For later years, compare ${starterFeePercentage}% of your annual transactions with ${communityPlan.price} plus the Community modules you want to keep.`,
       },
       {
-        q: "What are add-on modules?",
-        a: "Optional features billed flat per year, so you pay for only what your club uses. Every module is free for your entire first year — turn them all on, run a season, and keep the ones that earned their place. You can switch modules on or off as your needs change.",
+        q: "Do modules cost extra?",
+        a: "Starter always includes all modules, from reservations to staffing. On Community, you can try every module for the first year and pay only for the ones you keep after that.",
       },
       {
         q: "Can we bill capital contributions, initiation fees, or special assessments?",
-        a: "Yes — the Assessments & Capital Fees module ($150/yr, free your first year) handles the charges that live outside normal dues: a capital contribution billed only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments issued to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted (time on the waitlist never counts), adds the charge beside their dues, and stops automatically when the window ends — no moving members between tiers. Every charge is itemized on renewal emails, the member’s account, receipts, and reports.",
+        a: "Yes — the Assessments & Capital Fees module (included on Starter, $150/yr on Community after year one) handles the charges that live outside normal dues: a capital contribution billed only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments issued to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted (time on the waitlist never counts), adds the charge beside their dues, and stops automatically when the window ends — no moving members between tiers. Every charge is itemized on renewal emails, the member’s account, receipts, and reports.",
       },
       {
         q: "Can we keep resident pricing for residents only?",
-        a: "Yes — the Residency Rules module ($200/yr, free your first year) lets you describe your neighborhood as ZIP codes and streets, including part of a street or just its odd or even side. Memberley checks every household’s address against it and lets you mark tiers residents-only. A non-resident who applies is held for your review or shown the tiers open to everyone, your choice. A second household can’t claim an address another member household already holds, so a copied address doesn’t get resident pricing. Household addresses themselves come with every plan.",
+        a: "Yes — the Residency Rules module (included on Starter, $200/yr on Community after year one) lets you describe your neighborhood as ZIP codes and streets, including part of a street or just its odd or even side. Memberley checks every household’s address against it and lets you mark tiers residents-only. A non-resident who applies is held for your review or shown the tiers open to everyone, your choice. A second household can’t claim an address another member household already holds, so a copied address doesn’t get resident pricing. Household addresses themselves come with every plan.",
       },
       {
         q: "Can we cancel?",

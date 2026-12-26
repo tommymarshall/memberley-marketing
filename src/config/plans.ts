@@ -33,8 +33,7 @@ type AddOnModule = {
 const marketingMeta: Record<string, { featured: boolean; tagline: string }> = {
   starter: {
     featured: false,
-    tagline:
-      "Every membership essential, nothing up front — you don’t pay a dollar until your members start paying you.",
+    tagline: "Every module included every year, with no annual fee.",
   },
   community: {
     featured: true,
@@ -110,6 +109,8 @@ export const starterPlan =
   plans.find((plan) => plan.slug === "starter") ?? fallbackPlans[0];
 export const communityPlan =
   plans.find((plan) => plan.slug === "community") ?? fallbackPlans[1];
+
+export const comparisonPricing = `Starter includes every module at ${starterFeePercentage}% per transaction. Community costs ${communityPlan.price}/yr with no Memberley fee per transaction. Modules are included in year one, then priced separately on Community.`;
 
 export const communityPriceDollars = Number(
   communityPlan.price.replace(/[^0-9.]/g, ""),

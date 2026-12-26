@@ -114,7 +114,7 @@ for (const [pagePath, logo] of Object.entries(competitorLogos)) {
         /no Memberley fee/,
         `${pagePath} price row must mention the no-fee Community plan`,
     );
-    assert.match(html, /1% per transaction/, `${pagePath} must match the Starter calculator`);
+    assert.match(html, /Starter includes every module at 1% per transaction/, `${pagePath} must match the Starter calculator`);
     assert.doesNotMatch(html, /§/, `${pagePath} must not decorate eyebrows with section signs`);
     assert.match(
         html,
@@ -151,7 +151,10 @@ assert.equal((homepage.match(/role="tab"/g) ?? []).length, 6);
 assert.match(homepage, /src="\/summer\/club.webp"/, 'Club illustration missing');
 assert.match(homepage, /id="volume-slider"/, 'Pricing should include the plan calculator');
 assert.match(homepage, /data-percent="1"/, 'Starter uses 1% of transaction volume');
-assert.match(homepage, /1% of every transaction/);
+const moduleCount = (homepage.match(/<input type="checkbox" value="\d+"/g) ?? []).length;
+assert.ok(moduleCount > 0, 'Community renewal should list optional modules');
+assert.ok(homepage.includes(`1% of every transaction. All ${moduleCount} modules included every year.`));
+assert.match(homepage, /Community pricing after year one/);
 assert.match(homepage, /<output>\s*\$350\s*<\/output>/, 'Starter costs $350 on $35,000');
 assert.match(homepage, /id="year-two"/, 'Show renewal costs for selected modules');
 for (const image of ['club.webp','club-sm.webp','tote.webp']) {
@@ -250,7 +253,7 @@ assert.match(
 );
 
 const helpPage = pages.find(({ pagePath }) => pagePath === 'help/index.html')?.html ?? '';
-assert.match(helpPage, /1% of every transaction/);
+assert.match(helpPage, /Starter includes every module for 1% of every transaction/);
 if (homepage.includes('data-flat="500"')) {
     assert.match(helpPage, /At \$50,000, both plans cost \$500/);
 }

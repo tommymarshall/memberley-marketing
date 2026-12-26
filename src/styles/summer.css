@@ -710,6 +710,14 @@ body:has(dialog[open]) {
   border-top: 1px solid var(--line);
   padding-top: 1.4rem;
 }
+.toggle-modules {
+  min-height: 2.75rem;
+  color: var(--blue);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
 .options label {
   display: grid;
   grid-template-columns: 1.25rem 1fr auto;
