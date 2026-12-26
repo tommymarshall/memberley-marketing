@@ -1,4 +1,5 @@
 ---
+import { starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -43,7 +44,7 @@ const rows: {
 }[] = [
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: `$0/yr + ${starterFeePercentage}% per transaction, or $500/yr with no Memberley fee`,
     competitor: "42¢ / member / month",
   },
   {
@@ -159,7 +160,7 @@ const rows: {
 const reasons = [
   {
     title: "Flat pricing, not a per-member meter",
-    body: "ClubExpress bills 42¢ per member per month (sliding down as clubs grow), so a 300-member club pays roughly $1,370 a year before any extras. Memberley starts at $0/yr with unlimited members and a 3% payment fee, or $500/yr with no payment fees — either way, your roster is never a meter.",
+    body: `ClubExpress bills 42¢ per member per month (sliding down as clubs grow), so a 300-member club pays roughly $1,370 a year before any extras. Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee, or $500/yr with no payment fees — either way, your roster is never a meter.`,
   },
   {
     title: "No setup fee, no website packs",
@@ -227,7 +228,7 @@ const faqs = [
   },
   {
     q: "How does pricing compare to ClubExpress?",
-    a: "ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $1,150 to $3,800 and extra fees for modules like QuickBooks sync ($20/month), guest passes ($40/month), and texting (a per-message fee plus a monthly fee). Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are flat-priced and free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
+    a: `ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $1,150 to $3,800 and extra fees for modules like QuickBooks sync ($20/month), guest passes ($40/month), and texting (a per-message fee plus a monthly fee). Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee — or a $500/yr Community plan with zero payment fees — and add-on modules are flat-priced and free for your entire first year. Standard Stripe processing fees apply, as with any provider.`,
   },
   {
     q: "Where does the money go when members pay?",

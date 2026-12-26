@@ -43,6 +43,10 @@ const marketingMeta: Record<string, { featured: boolean; tagline: string }> = {
   },
 };
 
+// Use the same advertised rate in the calculator and comparison copy,
+// including when the plans API still returns the previous percentage.
+export const starterFeePercentage = 1;
+
 const fallbackPlans: MarketingPlan[] = [
   {
     slug: "starter",
@@ -51,7 +55,7 @@ const fallbackPlans: MarketingPlan[] = [
     interval: "year",
     tagline: marketingMeta.starter.tagline,
     featured: false,
-    platformFeePercentage: 3,
+    platformFeePercentage: starterFeePercentage,
   },
   {
     slug: "community",
@@ -91,7 +95,8 @@ try {
             interval: plan.billing_interval,
             tagline: meta.tagline,
             featured: meta.featured,
-            platformFeePercentage: Number(plan.platform_fee_percentage ?? 0),
+            platformFeePercentage:
+              slug === "starter" ? starterFeePercentage : Number(plan.platform_fee_percentage ?? 0),
           };
         });
       }

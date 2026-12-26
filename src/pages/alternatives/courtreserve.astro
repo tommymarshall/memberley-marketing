@@ -1,4 +1,5 @@
 ---
+import { starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -45,7 +46,7 @@ const rows: {
   },
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: `$0/yr + ${starterFeePercentage}% per transaction, or $500/yr with no Memberley fee`,
     competitor: "From $159/mo (Launch plan, annual billing)",
   },
   {
@@ -349,7 +350,7 @@ const faqs = [
   },
   {
     q: "How does pricing compare to CourtReserve?",
-    a: "CourtReserve publishes plans from $159/month on annual billing ($199 month to month) for its Launch plan, with seasonal pricing by quote. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — plus flat-priced add-on modules ($100–$250/yr) you enable only if you need them, free for your entire first year.",
+    a: `CourtReserve publishes plans from $159/month on annual billing ($199 month to month) for its Launch plan, with seasonal pricing by quote. Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee — or a $500/yr Community plan with zero payment fees — plus flat-priced add-on modules ($100–$250/yr) you enable only if you need them, free for your entire first year.`,
   },
   {
     q: "Are texts and emails metered?",

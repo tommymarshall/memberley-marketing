@@ -1,4 +1,5 @@
 ---
+import { communityPlan, communityPriceDollars, starterFeePercentage } from "../config/plans";
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -22,6 +23,12 @@ import {
 // anchor under the text rather than a bare URL the reader has to retype.
 type Faq = { q: string; a: string; link?: { href: string; label: string } };
 type FaqGroup = { title: string; faqs: Faq[] };
+
+const breakEven = ((communityPriceDollars * 100) / starterFeePercentage).toLocaleString("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+});
 
 const faqGroups: FaqGroup[] = [
   {
@@ -87,11 +94,11 @@ const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What does Memberley cost?",
-        a: "Two plans, both with unlimited members: Starter is $0/yr with a 3% fee per payment processed through Memberley. Community is $500/yr with zero payment fees. Add-on modules (reservations, front desk & check-in, point of sale, communications, branded site & embed, classes & events, assessments & capital fees, staffing) are free for your entire first year, then flat-priced at $100–$250 per year each. Standard Stripe processing fees apply on every plan, as with any provider.",
+        a: `Both plans include unlimited members. Starter has no annual fee and costs ${starterFeePercentage}% of every transaction through Memberley. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Add-ons are free for the first year, then cost $100–$250 each per year. Standard Stripe processing fees apply to both plans.`,
       },
       {
         q: "Which plan should we pick?",
-        a: "A rule of thumb: if your club collects more than about $17,000 a year through Memberley, Community’s flat $500 costs less than Starter’s 3%, and you keep 100% of your dues. Smaller clubs usually start on Starter and upgrade when the math flips.",
+        a: `If your club processes less than ${breakEven} a year through Memberley, Starter costs less. At ${breakEven}, both plans cost ${communityPlan.price}. Above that amount, Community costs less.`,
       },
       {
         q: "What are add-on modules?",

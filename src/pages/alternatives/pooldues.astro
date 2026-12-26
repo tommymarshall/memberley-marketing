@@ -1,4 +1,5 @@
 ---
+import { starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -36,7 +37,7 @@ const rows: {
 }[] = [
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: `$0/yr + ${starterFeePercentage}% per transaction, or $500/yr with no Memberley fee`,
     competitor: "$1,999 / year (flat)",
   },
   {
@@ -150,7 +151,7 @@ const reasons = [
   },
   {
     title: "Pricing that fits your pool",
-    body: "PoolDues charges a flat $1,999/yr for the whole bundle, used or not. Memberley starts at $0/yr — unlimited members, 3% per payment — and you add modules like reservations or check-in only if your club needs them, free for your entire first year.",
+    body: `PoolDues charges a flat $1,999/yr for the whole bundle, used or not. Memberley starts at $0/yr — unlimited members, ${starterFeePercentage}% per transaction — and you add modules like reservations or check-in only if your club needs them, free for your entire first year.`,
   },
   {
     title: "Comms & integrations built in",
@@ -213,7 +214,7 @@ const faqs = [
   },
   {
     q: "How does pricing compare to PoolDues?",
-    a: "PoolDues is a flat $1,999/yr for the whole bundle. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your first year, after which you pay for only the ones you keep. Most neighborhood pools come out well under what PoolDues charges. Standard Stripe processing fees apply, as with any provider.",
+    a: `PoolDues is a flat $1,999/yr for the whole bundle. Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your first year, after which you pay for only the ones you keep. Most neighborhood pools come out well under what PoolDues charges. Standard Stripe processing fees apply, as with any provider.`,
   },
   {
     q: "Can Memberley bill our capital contribution and initiation fee?",

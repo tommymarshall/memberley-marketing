@@ -1,4 +1,5 @@
 ---
+import { starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -42,7 +43,7 @@ const rows: {
 }[] = [
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: `$0/yr + ${starterFeePercentage}% per transaction, or $500/yr with no Memberley fee`,
     competitor: "From $66/mo (100-contact tier)",
   },
   {
@@ -152,7 +153,7 @@ const rows: {
 const reasons = [
   {
     title: "Unlimited members — contacts aren’t a meter",
-    body: "Wild Apricot prices by the size of your database: every active contact counts toward your tier — event registrants and lapsed members included, until you archive them — and a bigger list means a bigger tier. Memberley includes unlimited members on every plan, starting at $0/yr with a 3% payment fee.",
+    body: `Wild Apricot prices by the size of your database: every active contact counts toward your tier — event registrants and lapsed members included, until you archive them — and a bigger list means a bigger tier. Memberley includes unlimited members on every plan, starting at $0/yr with a ${starterFeePercentage}% transaction fee.`,
   },
   {
     title: "Built for the front gate, not just the database",
@@ -220,7 +221,7 @@ const faqs = [
   },
   {
     q: "How does pricing compare to Wild Apricot?",
-    a: "Wild Apricot prices by contact-database size, starting at $66/month for a tier of just 100 contacts, and every active contact counts toward the tier, not just members. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
+    a: `Wild Apricot prices by contact-database size, starting at $66/month for a tier of just 100 contacts, and every active contact counts toward the tier, not just members. Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your entire first year. Standard Stripe processing fees apply, as with any provider.`,
   },
   {
     q: "What counts as a contact in Wild Apricot?",
