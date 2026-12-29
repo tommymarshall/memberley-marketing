@@ -108,7 +108,7 @@ try {
 
 // Never silently publish a different fee from the app. Offline design builds
 // can use the fallback. A release must be checked against the actual API.
-if (!preview && (catalog || import.meta.env.REQUIRE_PLAN_API === "true")) {
+if (!preview && (catalog || String(import.meta.env.REQUIRE_PLAN_API) === "true")) {
   const starter = catalog?.find((plan) => plan.slug === "starter");
   if (
     !starter ||
