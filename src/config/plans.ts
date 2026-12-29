@@ -10,6 +10,7 @@ type ApiPlan = {
   billing_interval: "month" | "year";
   trial_days: number;
   platform_fee_percentage: number;
+  includes_all_modules: boolean;
 };
 
 type MarketingPlan = {
@@ -42,9 +43,8 @@ const marketingMeta: Record<string, { featured: boolean; tagline: string }> = {
   },
 };
 
-// Use the same advertised rate in the calculator and comparison copy,
-// including when the plans API still returns the previous percentage.
-export const starterFeePercentage = 1;
+// Shared by the preview, calculator, Help and comparison pages.
+export const starterFeePercentage = 2;
 
 const fallbackPlans: MarketingPlan[] = [
   {
@@ -68,6 +68,7 @@ const fallbackPlans: MarketingPlan[] = [
 ];
 
 let plans: MarketingPlan[] = fallbackPlans;
+let catalog: ApiPlan[] | undefined;
 
 try {
   if (!preview) {
@@ -79,6 +80,7 @@ try {
     if (response.ok) {
       const json = (await response.json()) as { data: ApiPlan[] };
       if (Array.isArray(json.data) && json.data.length > 0) {
+        catalog = json.data;
         plans = json.data.map((plan): MarketingPlan => {
           const slug = plan.slug === "base" ? "community" : plan.slug;
           const name = plan.name === "Base" ? "Community" : plan.name;
@@ -94,8 +96,7 @@ try {
             interval: plan.billing_interval,
             tagline: meta.tagline,
             featured: meta.featured,
-            platformFeePercentage:
-              slug === "starter" ? starterFeePercentage : Number(plan.platform_fee_percentage ?? 0),
+            platformFeePercentage: Number(plan.platform_fee_percentage ?? 0),
           };
         });
       }
@@ -103,6 +104,20 @@ try {
   }
 } catch (error) {
   console.warn("Plans API fetch failed; using fallback pricing.", error);
+}
+
+// Never silently publish a different fee from the app. Offline design builds
+// can use the fallback. A release must be checked against the actual API.
+if (!preview && (catalog || import.meta.env.REQUIRE_PLAN_API === "true")) {
+  const starter = catalog?.find((plan) => plan.slug === "starter");
+  if (
+    !starter ||
+    Number(starter.platform_fee_percentage) !== starterFeePercentage ||
+    starter.includes_all_modules !== true ||
+    starter.price_cents !== 0
+  ) {
+    throw new Error("Verify Starter pricing in /api/v1/plans before publishing.");
+  }
 }
 
 export const starterPlan =

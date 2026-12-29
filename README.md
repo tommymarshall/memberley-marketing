@@ -62,3 +62,5 @@ Run `npm ci`, then `npm run dev`. On the homepage, press **E** or open **Customi
 - The Check-in panel plays the Guest Passes & Fees walkthrough. The other five screens support zoom.
 - Shared colors, typography and responsive behavior live in `src/styles/summer.css`. The approved artwork lives in `public/summer/`.
 - Run `npm run verify` for a normal build, or `PUBLIC_MEMBERLEY_PREVIEW=true npm run verify` for an isolated review build. Review mode uses sample prices, disables analytics, chat and session detection, adds noindex, and shows the editor. Leave this variable unset for production.
+
+For release, run `REQUIRE_PLAN_API=true npm run verify` with preview mode off after deploying the app. The build checks Starter against the plan API ($0 annual fee, 2% per transaction, all modules included every year). Only Community module choices change the renewal comparison.
