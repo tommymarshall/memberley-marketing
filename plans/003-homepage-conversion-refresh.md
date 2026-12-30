@@ -245,9 +245,7 @@ Update all trial copy to `45-day free trial` or `45 days free`, consistently
 paired with `no card required` where space allows. Do not say “free for 45 days”
 until confirming the deployed registration flow exposes the same duration.
 
-Keep standard Stripe processing-fee disclosure and the $17,000 Community-plan
-rule of thumb if the API/catalog math still supports it. Do not change plan or
-module prices in this design task.
+Keep the Stripe processing disclosure. Starter includes all modules every year at 2% per transaction. At $25,000 in first-year volume, both plans cost $500. Community renewal costs depend on the modules selected.
 
 **Verify**:
 

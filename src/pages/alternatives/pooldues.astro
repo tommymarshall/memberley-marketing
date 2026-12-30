@@ -1,4 +1,5 @@
 ---
+import { comparisonPricing, starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -36,11 +37,11 @@ const rows: {
 }[] = [
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: comparisonPricing,
     competitor: "$1,999 / year (flat)",
   },
   {
-    label: "Pay for only the add-on modules you use",
+    label: "Choose individual modules on Community",
     memberley: true,
     competitor: false,
   },
@@ -150,7 +151,7 @@ const reasons = [
   },
   {
     title: "Pricing that fits your pool",
-    body: "PoolDues charges a flat $1,999/yr for the whole bundle, used or not. Memberley starts at $0/yr — unlimited members, 3% per payment — and you add modules like reservations or check-in only if your club needs them, free for your entire first year.",
+    body: `PoolDues charges a flat $1,999/yr for the whole bundle, used or not. Memberley starts at $0/yr — unlimited members, ${starterFeePercentage}% per transaction — with all modules included every year.`,
   },
   {
     title: "Comms & integrations built in",
@@ -213,19 +214,19 @@ const faqs = [
   },
   {
     q: "How does pricing compare to PoolDues?",
-    a: "PoolDues is a flat $1,999/yr for the whole bundle. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are free for your first year, after which you pay for only the ones you keep. Most neighborhood pools come out well under what PoolDues charges. Standard Stripe processing fees apply, as with any provider.",
+    a: `PoolDues is a flat $1,999/yr for the whole bundle. ${comparisonPricing} Standard Stripe processing fees apply to both Memberley plans.`,
   },
   {
     q: "Can Memberley bill our capital contribution and initiation fee?",
-    a: "Yes. The Assessments & Capital Fees module ($150/yr, free your first year) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. PoolDues bills initiation fees, in installments if you like, and one-time assessments by membership tier; the recurring, tenure-based part is what boards usually track by hand today.",
+    a: "Yes. The Assessments & Capital Fees module (included on Starter, $150/yr on Community after year one) bills a capital contribution only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted — waitlist time never counts — adds the charge beside their dues at renewal, and stops on its own when the window ends. PoolDues bills initiation fees, in installments if you like, and one-time assessments by membership tier; the recurring, tenure-based part is what boards usually track by hand today.",
   },
   {
     q: "Can Memberley schedule our lifeguards and gate staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. PoolDues’s Shift Module is part of its flat yearly price, covers volunteers as well as paid staff, and has shift swaps and a time clock on the front-desk iPad; Memberley’s schedule is for paid staff, not member volunteers.",
+    a: "Yes. The Staffing module (included on Starter, $250/yr on Community after year one) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Drafts stay hidden until you publish, then each person gets one email with their shifts. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. With Front Desk & Check-in or Point of Sale they can work the front desk too. PoolDues’s Shift Module is part of its flat yearly price, covers volunteers as well as paid staff, and has shift swaps and a time clock on the front-desk iPad; Memberley’s schedule is for paid staff, not member volunteers.",
   },
   {
     q: "Can Memberley keep a membership tier to residents only?",
-    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. PoolDues tags a household as resident or non-resident for reports and email; the tag doesn’t check the address.",
+    a: "Yes. The Residency Rules module (included on Starter, $200/yr on Community after year one) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. PoolDues tags a household as resident or non-resident for reports and email; the tag doesn’t check the address.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -273,7 +274,6 @@ const faqs = [
               class={`group ${primaryButton}`}
             >
               {TRIAL_CTA_LABEL}
-              <span class="transition group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
             </a>
             <a href="#compare" class={secondaryButton}>See the comparison</a>
           </div>
@@ -362,7 +362,7 @@ const faqs = [
                           href={row.link.href}
                           class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
                         >
-                          {row.link.label} <span aria-hidden="true">→</span>
+                          {row.link.label}
                         </a>
                       )}
                     </th>
@@ -550,7 +550,7 @@ const faqs = [
             data-marketing-location="alternative_cta"
             class={primaryButtonOnDark}
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
           <a
             href={DEMO_LOGIN_URL}

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { preview } from '../config/site';
 
 interface Props {
     title?: string;
@@ -12,7 +13,7 @@ const {
     title = 'Memberley — Membership Software for Pool & Swim-Tennis Clubs',
     description = 'Memberley runs memberships, dues, reservations, classes, communications, and front-desk check-in for pool and swim-tennis clubs in one calm workspace. 45-day free trial, no card required.',
     image = '/og-image.png',
-    imageAlt = 'Memberley ampersand logo with the line: Memberships, reservations, payments, and check-ins in one calm workspace.',
+    imageAlt = 'Memberley. Less admin. More summer. An illustrated pool and tennis club.',
 } = Astro.props;
 
 const canonicalUrl = Astro.url.href;
@@ -45,12 +46,6 @@ const GOOGLE_ADS_ID =
     (import.meta.env.PUBLIC_GOOGLE_ADS_ID as string | undefined) ??
     'AW-18393786799';
 
-// Third-party CSS must never hold up first paint: as a plain stylesheet link,
-// a hung fonts.googleapis.com left the page blank until it answered. It
-// preloads and switches itself on when it arrives; text shows in the fallback
-// stack until then (display=swap).
-const GOOGLE_FONTS_HREF =
-    'https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&family=Geist:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap';
 ---
 
 <!doctype html>
@@ -68,8 +63,9 @@ const GOOGLE_FONTS_HREF =
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        {preview && <meta name="robots" content="noindex,nofollow" />}
         <link rel="canonical" href={canonicalUrl} />
-        <meta name="theme-color" content="#faf9f7" />
+        <meta name="theme-color" content="#ffffff" />
         <meta name="application-name" content="Memberley" />
         <meta name="apple-mobile-web-app-title" content="Memberley" />
         <meta name="generator" content={Astro.generator} />
@@ -96,16 +92,7 @@ const GOOGLE_FONTS_HREF =
         <meta name="twitter:image" content={imageUrl} />
         <meta name="twitter:image:alt" content={imageAlt} />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            rel="preload"
-            as="style"
-            href={GOOGLE_FONTS_HREF}
-            onload="this.onload=null;this.rel='stylesheet'"
-        />
-        <noscript><link rel="stylesheet" href={GOOGLE_FONTS_HREF} /></noscript>
-
+        {!preview && <>
         <script
             is:inline
             define:vars={{ posthogKey: POSTHOG_KEY, posthogHost: POSTHOG_HOST }}
@@ -196,10 +183,11 @@ const GOOGLE_FONTS_HREF =
             }
         </script>
         <!-- End Google tag -->
+        </>}
     </head>
-    <body class="bg-[#faf9f7] text-stone-900">
+    <body class="bg-white text-stone-900">
         <a href="#main" class="skip-link">Skip to content</a>
-        <noscript
+        {!preview && <noscript
             ><img
                 height="1"
                 width="1"
@@ -207,7 +195,7 @@ const GOOGLE_FONTS_HREF =
                 src={`https://www.facebook.com/tr?id=${encodeURIComponent(META_PIXEL_ID)}&ev=PageView&noscript=1`}
                 alt=""
             /></noscript
-        >
+        >}
         <slot />
         <script is:inline>
             // One delegated event contract keeps CTA attribution consistent
@@ -259,13 +247,13 @@ const GOOGLE_FONTS_HREF =
              deferred tag, which held DOMContentLoaded and the load event for as
              long as GhostChat took to answer. The widget reads data-site off its
              own tag and boots whether or not the DOM is ready. -->
-        <script is:inline>
+        {!preview && <script is:inline>
             window.addEventListener('load', function () {
                 var widget = document.createElement('script');
                 widget.src = 'https://api.ghostchat.dev/widget.js';
                 widget.dataset.site = 'cl95794ad5a98f4abda61f3c0a';
                 document.body.appendChild(widget);
             });
-        </script>
+        </script>}
     </body>
 </html>

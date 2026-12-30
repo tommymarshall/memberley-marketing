@@ -1,0 +1,162 @@
+---
+import GuestPassDemo from "./GuestPassDemo.astro";
+import { tour } from "../config/summer";
+import { DEMO_LOGIN_URL } from "../config/site";
+import {
+  UsersRound,
+  Wallet,
+  ScanLine,
+  CalendarDays,
+  Trophy,
+  ClipboardList,
+  Maximize2,
+  X,
+  Check,
+} from "lucide-astro";
+const icons = [UsersRound, Wallet, ScanLine, CalendarDays, Trophy, ClipboardList];
+---
+
+<section class="tour" id="features" aria-label="Explore the product">
+  <noscript>
+    <style is:inline>
+      .tour .tabs {
+        display: none;
+      }
+      .tour .tour-panel[hidden] {
+        display: grid !important;
+      }
+      .tour .screen span {
+        display: none;
+      }
+      .tour .screen {
+        pointer-events: none;
+      }
+    </style>
+  </noscript>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Memberley features">
+      {tour.map(({ name }, i) => {
+        const Icon = icons[i];
+        return (
+          <button
+            id={`pick-${i}`}
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`panel-${i}`}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <Icon stroke-width={1.65} size={30} />
+            {name}
+          </button>
+        );
+      })}
+      <div class="indicator"></div>
+    </div>
+    {tour.map(({ name, image, heading, body, details }, i) => (
+      <div
+        class="tour-panel"
+        role="tabpanel"
+        id={`panel-${i}`}
+        aria-labelledby={`pick-${i}`}
+        hidden={i !== 0}
+      >
+        <div class="tour-copy">
+          <h2>{heading}</h2>
+          <p class="body-copy">{body}</p>
+          <ul>
+            {details.map((item) => (
+              <li>
+                <Check />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={DEMO_LOGIN_URL}
+            class="text-link"
+            data-marketing-event="live_demo_clicked"
+            data-marketing-location={name}
+          >
+            Try the live demo
+          </a>
+        </div>
+        {image === "/product/check-in.webp" ? (
+          <GuestPassDemo />
+        ) : (
+          <button class="screen" aria-label={`Enlarge ${name} screenshot`}>
+            <img
+              src={image}
+              alt={`Memberley ${name.toLowerCase()} screen`}
+              width="2880"
+              height="1800"
+              loading="lazy"
+            />
+            <span>
+              <Maximize2 size={18} />
+            </span>
+          </button>
+        )}
+      </div>
+    ))}
+  </div>
+  <dialog id="lightbox" aria-label="Expanded product screenshot">
+    <div>
+      <b></b>
+      <button aria-label="Close screenshot" autofocus>
+        <X />
+      </button>
+    </div>
+    <section>
+      <img alt="" />
+    </section>
+  </dialog>
+</section>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tabs [role=tab]")];
+  const panels = [...document.querySelectorAll<HTMLElement>(".tour-panel")];
+  const dialog = document.querySelector<HTMLDialogElement>("#lightbox")!;
+  const image = dialog.querySelector("img")!;
+  function select(i: number) {
+    tabs.forEach((b, j) => {
+      b.setAttribute("aria-selected", String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+    });
+    tabs[i].parentElement!.style.setProperty("--active", String(i));
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => {
+      select(i);
+      if (tab.getBoundingClientRect().top > window.innerHeight * 0.29)
+        tab.closest("section")?.scrollIntoView({ block: "start" });
+    };
+    tab.onkeydown = (e) => {
+      const index = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[e.key];
+      if (index !== undefined) {
+        e.preventDefault();
+        select(index);
+        tabs[index].focus();
+      }
+    };
+    const btn = panels[i].querySelector<HTMLButtonElement>("button.screen");
+    if (!btn) return;
+    btn.onclick = () => {
+      const original = btn.querySelector("img")!;
+      image.src = original.src;
+      image.alt = original.alt;
+      image.classList.remove("zoomed");
+      dialog.querySelector("b")!.textContent = tab.textContent;
+      dialog.showModal();
+    };
+  });
+  image.onclick = () => image.classList.toggle("zoomed");
+  dialog.querySelector("button")!.onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+</script>

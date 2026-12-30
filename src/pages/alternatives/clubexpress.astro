@@ -1,4 +1,5 @@
 ---
+import { comparisonPricing, starterFeePercentage } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -43,7 +44,7 @@ const rows: {
 }[] = [
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: comparisonPricing,
     competitor: "42¢ / member / month",
   },
   {
@@ -159,7 +160,7 @@ const rows: {
 const reasons = [
   {
     title: "Flat pricing, not a per-member meter",
-    body: "ClubExpress bills 42¢ per member per month (sliding down as clubs grow), so a 300-member club pays roughly $1,370 a year before any extras. Memberley starts at $0/yr with unlimited members and a 3% payment fee, or $500/yr with no payment fees — either way, your roster is never a meter.",
+    body: `ClubExpress bills 42¢ per member per month (sliding down as clubs grow), so a 300-member club pays roughly $1,370 a year before any extras. Memberley starts at $0/yr with unlimited members and a ${starterFeePercentage}% transaction fee, or $500/yr with no payment fees — either way, your roster is never a meter.`,
   },
   {
     title: "No setup fee, no website packs",
@@ -167,7 +168,7 @@ const reasons = [
   },
   {
     title: "The good stuff isn’t an add-on",
-    body: "On ClubExpress, QuickBooks sync is $20/month, texting is billed per message on top of a monthly fee, and modules like guest passes ($40/month) and resource scheduling ($20/month) are charged separately. Memberley’s modules are flat-priced and free for your entire first year, and QuickBooks and Mailchimp sync are built in — no meters.",
+    body: "On ClubExpress, QuickBooks sync is $20/month, texting is billed per message on top of a monthly fee, and modules like guest passes ($40/month) and resource scheduling ($20/month) are charged separately. Starter includes every module every year. Community includes them for the first year. QuickBooks and Mailchimp sync are built in.",
   },
   {
     title: "Built this decade",
@@ -184,7 +185,7 @@ const builtInExtras: {
 }[] = [
   {
     title: "Gate check-in & guest passes",
-    desc: "QR check-in at the front desk, with guest passes that auto-charge the member’s card on file — one flat yearly module, not a separate $40 a month.",
+    desc: "QR check-in at the front desk, with guest passes that auto-charge the member’s card on file — included on Starter every year.",
     icon: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
   },
   {
@@ -223,11 +224,11 @@ const builtInExtras: {
 const faqs = [
   {
     q: "Is Memberley a good ClubExpress alternative for pools and clubs?",
-    a: "Yes — especially for clubs with a physical facility. Memberley covers online dues with auto-renewal, seasonal tiers, guest passes, QR gate check-in, reservations, waivers, and built-in email and SMS. ClubExpress is broad general-purpose club software: it sells guest passes as a $40/month module and resource scheduling as a $20/month one, where Memberley’s modules are flat-priced by the year and free for your first.",
+    a: "Yes — especially for clubs with a physical facility. Memberley covers online dues with auto-renewal, seasonal tiers, guest passes, QR gate check-in, reservations, waivers, and built-in email and SMS. ClubExpress is broad general-purpose club software: it sells guest passes as a $40/month module and resource scheduling as a $20/month one. Memberley includes both on Starter every year and on Community for the first year.",
   },
   {
     q: "How does pricing compare to ClubExpress?",
-    a: "ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $1,150 to $3,800 and extra fees for modules like QuickBooks sync ($20/month), guest passes ($40/month), and texting (a per-message fee plus a monthly fee). Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — and add-on modules are flat-priced and free for your entire first year. Standard Stripe processing fees apply, as with any provider.",
+    a: `ClubExpress bills per member per month — 42¢ for clubs up to 200 members, sliding down for larger clubs — plus a $150 basic setup fee, with website build-out packages from $1,150 to $3,800 and extra fees for modules like QuickBooks sync ($20/month), guest passes ($40/month), and texting (a per-message fee plus a monthly fee). ${comparisonPricing} Standard Stripe processing fees apply to both Memberley plans.`,
   },
   {
     q: "Where does the money go when members pay?",
@@ -239,11 +240,11 @@ const faqs = [
   },
   {
     q: "Can Memberley schedule our lifeguards and gate staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. ClubExpress has volunteer sign-up slots with hours tracking; we found no employee shift schedule or time clock in its published features.",
+    a: "Yes. The Staffing module (included on Starter, $250/yr on Community after year one) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. ClubExpress has volunteer sign-up slots with hours tracking; we found no employee shift schedule or time clock in its published features.",
   },
   {
     q: "Can Memberley keep a membership tier to residents only?",
-    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. ClubExpress lets you approve or decline each application yourself, but we found no published rule that checks an address against a service area.",
+    a: "Yes. The Residency Rules module (included on Starter, $200/yr on Community after year one) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. ClubExpress lets you approve or decline each application yourself, but we found no published rule that checks an address against a service area.",
   },
   {
     q: "Can we switch in the middle of the season?",
@@ -290,7 +291,6 @@ const faqs = [
               class={`group ${primaryButton}`}
             >
               {TRIAL_CTA_LABEL}
-              <span class="transition group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
             </a>
             <a href="#compare" class={secondaryButton}>See the comparison</a>
           </div>
@@ -379,7 +379,7 @@ const faqs = [
                           href={row.link.href}
                           class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
                         >
-                          {row.link.label} <span aria-hidden="true">→</span>
+                          {row.link.label}
                         </a>
                       )}
                     </th>
@@ -566,7 +566,7 @@ const faqs = [
             data-marketing-location="alternative_cta"
             class={primaryButtonOnDark}
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
           <a
             href={DEMO_LOGIN_URL}

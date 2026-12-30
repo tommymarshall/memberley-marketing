@@ -1,4 +1,5 @@
 ---
+import { communityPlan, communityPriceDollars, starterFeePercentage } from "../config/plans";
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -22,6 +23,12 @@ import {
 // anchor under the text rather than a bare URL the reader has to retype.
 type Faq = { q: string; a: string; link?: { href: string; label: string } };
 type FaqGroup = { title: string; faqs: Faq[] };
+
+const breakEven = ((communityPriceDollars * 100) / starterFeePercentage).toLocaleString("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+});
 
 const faqGroups: FaqGroup[] = [
   {
@@ -61,8 +68,16 @@ const faqGroups: FaqGroup[] = [
         },
       },
       {
+        q: "How do guest passes work at check-in?",
+        a: "Staff can scan a member’s QR code or look up the household by name. When a guest checks in, the front desk module deducts a pass and records the visit.",
+      },
+      {
+        q: "Are membership waitlists included?",
+        a: "Yes. Both plans include waitlists with automatic promotion when a membership spot opens.",
+      },
+      {
         q: "Can our lifeguards and teen staff get their own logins?",
-        a: "Yes, with the Staffing module ($250/yr, free your first year). Invite staff by email or CSV, give them positions like Lifeguard or Gate, and they get their own login with no admin access. You build shifts by facility and position as drafts; staff see nothing until you publish, and then each person gets one email with their shifts. They check My shifts on their phone, get a reminder before each shift, can say they can’t make one before your cutoff, and — with Front Desk & Check-in or Point of Sale — can work the front desk without access to refunds or member contact details. Clubs can invite staff aged 14 to 17 once they confirm a parent or guardian has agreed.",
+        a: "Yes, with the Staffing module (included on Starter, $250/yr on Community after year one). Invite staff by email or CSV, give them positions like Lifeguard or Gate, and they get their own login with no admin access. You build shifts by facility and position as drafts; staff see nothing until you publish, and then each person gets one email with their shifts. They check My shifts on their phone, get a reminder before each shift, can say they can’t make one before your cutoff, and — with Front Desk & Check-in or Point of Sale — can work the front desk without access to refunds or member contact details. Clubs can invite staff aged 14 to 17 once they confirm a parent or guardian has agreed.",
         link: {
           href: `${DOCS_URL}/staffing/staff/`,
           label: "How Staffing works",
@@ -79,23 +94,23 @@ const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What does Memberley cost?",
-        a: "Two plans, both with unlimited members: Starter is $0/yr with a 3% fee per payment processed through Memberley. Community is $500/yr with zero payment fees. Add-on modules (reservations, front desk & check-in, point of sale, communications, branded site & embed, classes & events, assessments & capital fees, staffing) are free for your entire first year, then flat-priced at $100–$250 per year each. Standard Stripe processing fees apply on every plan, as with any provider.",
+        a: `Both plans include unlimited members. Starter includes every module for ${starterFeePercentage}% of every transaction through Memberley. There’s no annual fee or extra charge for modules, even after year one. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Community includes all modules for the first year, then each module you keep costs $100–$250 per year. Standard Stripe processing fees apply to both plans.`,
       },
       {
         q: "Which plan should we pick?",
-        a: "A rule of thumb: if your club collects more than about $17,000 a year through Memberley, Community’s flat $500 costs less than Starter’s 3%, and you keep 100% of your dues. Smaller clubs usually start on Starter and upgrade when the math flips.",
+        a: `In year one, Starter costs less below ${breakEven} in annual transactions. At ${breakEven}, both plans cost ${communityPlan.price}. Above that amount, Community costs less in year one. For later years, compare ${starterFeePercentage}% of your annual transactions with ${communityPlan.price} plus the Community modules you want to keep.`,
       },
       {
-        q: "What are add-on modules?",
-        a: "Optional features billed flat per year, so you pay for only what your club uses. Every module is free for your entire first year — turn them all on, run a season, and keep the ones that earned their place. You can switch modules on or off as your needs change.",
+        q: "Do modules cost extra?",
+        a: "Starter always includes all modules, from reservations to staffing. On Community, you can try every module for the first year and pay only for the ones you keep after that.",
       },
       {
         q: "Can we bill capital contributions, initiation fees, or special assessments?",
-        a: "Yes — the Assessments & Capital Fees module ($150/yr, free your first year) handles the charges that live outside normal dues: a capital contribution billed only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments issued to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted (time on the waitlist never counts), adds the charge beside their dues, and stops automatically when the window ends — no moving members between tiers. Every charge is itemized on renewal emails, the member’s account, receipts, and reports.",
+        a: "Yes — the Assessments & Capital Fees module (included on Starter, $150/yr on Community after year one) handles the charges that live outside normal dues: a capital contribution billed only during a member’s first few membership years, a one-time initiation fee for new members, and special assessments issued to everyone who is a member on a given date. Memberley counts each household’s membership year from the day they were first accepted (time on the waitlist never counts), adds the charge beside their dues, and stops automatically when the window ends — no moving members between tiers. Every charge is itemized on renewal emails, the member’s account, receipts, and reports.",
       },
       {
         q: "Can we keep resident pricing for residents only?",
-        a: "Yes — the Residency Rules module ($200/yr, free your first year) lets you describe your neighborhood as ZIP codes and streets, including part of a street or just its odd or even side. Memberley checks every household’s address against it and lets you mark tiers residents-only. A non-resident who applies is held for your review or shown the tiers open to everyone, your choice. A second household can’t claim an address another member household already holds, so a copied address doesn’t get resident pricing. Household addresses themselves come with every plan.",
+        a: "Yes — the Residency Rules module (included on Starter, $200/yr on Community after year one) lets you describe your neighborhood as ZIP codes and streets, including part of a street or just its odd or even side. Memberley checks every household’s address against it and lets you mark tiers residents-only. A non-resident who applies is held for your review or shown the tiers open to everyone, your choice. A second household can’t claim an address another member household already holds, so a copied address doesn’t get resident pricing. Household addresses themselves come with every plan.",
       },
       {
         q: "Can we cancel?",
@@ -163,25 +178,17 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
           <h1
             class={`mt-5 max-w-[18ch] text-[clamp(2.5rem,4.5vw,4rem)] leading-[1] text-balance ${display} text-stone-900`}
           >
-            Questions, answered plainly.
+            How can we help?
           </h1>
           <p
             class="mt-6 max-w-[54ch] text-[1.0625rem] leading-relaxed text-pretty text-stone-600"
           >
-            Everything boards ask before they switch: pricing, payments,
-            migration, and what happens to the website you already have.
-            Already using Memberley? The full product documentation lives at
-            <a
-              href={DOCS_URL}
-              class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900"
-              >docs.memberley.com</a
-            >. Can’t find your answer? Write
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              class="font-medium text-stone-900 underline decoration-stone-400 underline-offset-2 transition hover:decoration-stone-900"
-              >{CONTACT_EMAIL}</a
-            >.
+            Search the questions below, browse our
+            <a href={DOCS_URL} class="text-link">documentation</a>, or
+            <a href={`mailto:${CONTACT_EMAIL}`} class="text-link">email Tommy</a>.
           </p>
+          <input type="search" id="search-help" aria-label="Search questions and answers" placeholder="Try guest passes, waitlists, or billing" class="mt-6 w-full rounded-xl border border-stone-300 bg-white px-5 py-4" />
+          <p id="match-count" role="status" class="mt-3 text-stone-600"></p>
         </div>
       </div>
     </section>
@@ -189,7 +196,7 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
     <!-- FAQ groups -->
     {
       faqGroups.map((g) => (
-        <section class="border-b border-stone-950/10">
+        <section data-group class="border-b border-stone-950/10">
           <div class="mx-auto max-w-[74rem] px-6 py-16 lg:px-8">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div class="lg:col-span-3">
@@ -197,26 +204,26 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
                   {g.title}
                 </h2>
               </div>
-              <dl class="divide-y divide-stone-950/10 lg:col-span-9">
+              <div class="divide-y divide-stone-950/10 lg:col-span-9">
                 {g.faqs.map((f) => (
-                  <div class="py-6 first:pt-0 last:pb-0">
-                    <dt class="text-[1rem] font-semibold text-stone-900">
-                      {f.q}
-                    </dt>
-                    <dd class="mt-2.5 max-w-[65ch] text-[0.9375rem] leading-relaxed text-stone-600">
+                  <details class="py-6 first:pt-0 last:pb-0">
+                    <summary class="flex justify-between gap-4 text-[1rem] font-semibold text-stone-900">
+                      {f.q}<svg viewBox="0 0 16 16" class="size-5 shrink-0 text-brand-600" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </summary>
+                    <div class="mt-2.5 max-w-[65ch] text-base leading-relaxed text-stone-600">
                       {f.a}
                       {f.link && (
                         <a
                           href={f.link.href}
                           class="mt-2 inline-flex items-center gap-1.5 font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 transition hover:decoration-stone-900"
                         >
-                          {f.link.label} <span aria-hidden="true">→</span>
+                          {f.link.label}
                         </a>
                       )}
-                    </dd>
-                  </div>
+                    </div>
+                  </details>
                 ))}
-              </dl>
+              </div>
             </div>
           </div>
         </section>
@@ -252,7 +259,7 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
             href={SIGNUP_URL}
             class="inline-flex items-center justify-center gap-2 px-5 py-3 text-[0.875rem] font-medium text-stone-300 transition hover:text-stone-50"
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
         </div>
         <p class="mt-4 font-mono text-[0.6875rem] tracking-[0.04em] text-stone-500">
@@ -280,3 +287,22 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
     })}
   />
 </Layout>
+
+<script>
+ const search=document.querySelector<HTMLInputElement>('#search-help')!;
+ const count=document.querySelector('#match-count')!;
+ search.oninput=()=>{
+   const query=search.value.trim().toLowerCase();
+   let matches=0;
+   document.querySelectorAll<HTMLElement>('[data-group]').forEach(group=>{
+     const before=matches;
+     group.querySelectorAll('details').forEach(row=>{
+       row.hidden=!(row.textContent||'').toLowerCase().includes(query);
+       if(!row.hidden)matches++;
+       row.open=!!query&&!row.hidden;
+     });
+     group.hidden=before===matches;
+   });
+   count.textContent=!query?'':!matches?'No matches. Try a shorter phrase or email Tommy.':matches+' matching '+(matches===1?'answer':'answers');
+ };
+</script>

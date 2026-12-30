@@ -1,33 +1,14 @@
 @import 'tailwindcss';
 
-/*
- * Memberley marketing system
- *
- * Ember is the permanent brand direction: warm terracotta, stone neutrals,
- * and a restrained lavender counter-wash for depth.
- */
-
-:root {
-    --ml-brand-50: oklch(0.972 0.012 43);
-    --ml-brand-100: oklch(0.943 0.028 43);
-    --ml-brand-200: oklch(0.883 0.055 43);
-    --ml-brand-300: oklch(0.8 0.09 43);
-    --ml-brand-400: oklch(0.75 0.105 43);
-    --ml-brand-500: oklch(0.68 0.125 43);
-    --ml-brand-600: oklch(0.602 0.131 43);
-    --ml-brand-700: oklch(0.53 0.125 43);
-    --ml-brand-800: oklch(0.45 0.108 43);
-    --ml-brand-900: oklch(0.39 0.09 43);
-    --ml-brand-950: oklch(0.3 0.07 43);
-    --ml-wash-a: oklch(0.89 0.055 42 / 0.72);
-    --ml-wash-b: oklch(0.9 0.052 304 / 0.72);
-    --ml-wash-c: oklch(0.92 0.05 84 / 0.55);
-}
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import './summer.css';
 
 @theme inline {
-    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Besley', ui-serif, Georgia, serif;
-    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+    --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+    --font-mono: 'DM Sans Variable', sans-serif;
 
     --color-brand-50: var(--ml-brand-50);
     --color-brand-100: var(--ml-brand-100);
@@ -55,8 +36,8 @@
 }
 
 html {
-    background: #faf9f7;
-    color: #1c1917;
+    background: #fff;
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -80,23 +61,10 @@ body {
     outline-offset: 3px;
 }
 
-@utility paper-light {
-    background-color: #faf9f7;
-    background-image:
-        radial-gradient(58rem 40rem at 15% -10%, var(--ml-wash-a), transparent 66%),
-        radial-gradient(50rem 38rem at 76% -12%, var(--ml-wash-b), transparent 68%),
-        radial-gradient(42rem 30rem at 104% 10%, var(--ml-wash-c), transparent 70%);
-}
-
-@utility hero-wash {
-    background-image:
-        radial-gradient(42rem 32rem at 12% 8%, var(--ml-wash-a), transparent 72%),
-        radial-gradient(50rem 34rem at 74% 0%, var(--ml-wash-b), transparent 72%),
-        linear-gradient(180deg, rgb(255 255 255 / 0.32), rgb(250 249 247 / 0));
-}
-
+@utility paper-light {background: white;}
+@utility hero-wash {background: linear-gradient(0deg,var(--mist),white);}
 @utility paper-dark {
-    background-color: #171513;
+    background-color: var(--ink);
     background-image:
         radial-gradient(58rem 38rem at 8% -15%, color-mix(in oklab, var(--ml-brand-500) 20%, transparent), transparent 68%),
         radial-gradient(62rem 44rem at 100% 115%, color-mix(in oklab, var(--ml-brand-700) 17%, transparent), transparent 68%);
@@ -110,24 +78,7 @@ body {
     mask-image: linear-gradient(to bottom, black, transparent 86%);
 }
 
-.site-header-shell {
-    transition:
-        box-shadow 240ms ease,
-        background-color 240ms ease,
-        border-color 240ms ease;
-}
-
-#site-header[data-scrolled] .site-header-shell {
-    border-color: rgb(28 25 23 / 0.1);
-    background-color: rgb(255 253 250 / 0.8);
-    box-shadow:
-        0 1px 0 rgb(255 255 255 / 0.72) inset,
-        0 18px 46px -28px rgb(28 25 23 / 0.38);
-}
-
-.site-header-offset {
-    padding-top: 4.25rem;
-}
+.site-header-offset {padding-top: var(--nav-height);}
 
 .browser-frame {
     overflow: hidden;
@@ -160,47 +111,6 @@ body {
     content: '';
 }
 
-/* The laptop sits on a table that runs to the edges of the photo. Fading the
-   table out at the sides and bottom lets it dissolve into the page instead of
-   ending in a hard rectangle with rounded corners. */
-.hero-product-photo {
-    filter: drop-shadow(0 2.4rem 2.2rem rgb(69 45 32 / 0.12));
-    -webkit-mask-image:
-        linear-gradient(to bottom, #000 86%, transparent 100%),
-        linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to bottom, #000 86%, transparent 100%),
-        linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    mask-composite: intersect;
-}
-
-/* Hero fact list: stacked on phones, one dotted line from `sm` up. */
-.hero-facts {
-    display: grid;
-    row-gap: 0.25rem;
-}
-
-/* Wider screens run the facts on one line with dot separators. Every item
-   carries its own leading dot, and the list is shifted left and clipped by
-   exactly that width, so a dot never dangles at the start of a wrapped line. */
-@media (min-width: 40rem) {
-    .hero-facts {
-        display: flex;
-        flex-wrap: wrap;
-        margin-left: -1.7rem;
-        clip-path: inset(0 0 0 1.7rem);
-    }
-
-    .hero-facts li::before {
-        display: inline-block;
-        width: 1.7rem;
-        color: rgb(168 162 158);
-        text-align: center;
-        content: '·';
-    }
-}
-
 /* The GhostChat widget positions its window with inline styles sized for a
    desktop corner (350px wide, 84px off the bottom). On phones that leaves a
    cramped box floating over the page; open it edge to edge instead. */
@@ -223,7 +133,7 @@ body {
     left: 0.75rem;
     z-index: 100;
     border-radius: 999px;
-    background: #1c1917;
+    background: var(--ink);
     padding: 0.6rem 1rem;
     font-size: 0.875rem;
     font-weight: 600;
@@ -257,21 +167,6 @@ details > summary::-webkit-details-marker {
         transform: none;
     }
 
-    .hero-product-photo {
-        animation: laptop-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes laptop-settle {
-        from {
-            opacity: 0;
-            transform: translateY(1.4rem) scale(0.985);
-        }
-
-        to {
-            opacity: 1;
-            transform: none;
-        }
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

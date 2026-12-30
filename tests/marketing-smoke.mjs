@@ -94,6 +94,12 @@ for (const { pagePath, html } of pages) {
     for (const script of outsideNoscript.match(/<script\b[^>]*\bsrc="https?:\/\/[^"]*"[^>]*>/g) ?? []) {
         assert.match(script, /\basync\b/, `${pagePath} loads a third-party script that is not async: ${script}`);
     }
+    if (process.env.PUBLIC_MEMBERLEY_PREVIEW === 'true') {
+        assert.match(html, /noindex,nofollow/);
+        assert.doesNotMatch(html, /ghostchat\.dev|connect\.facebook\.net|googletagmanager\.com|posthog\.init/);
+        continue;
+    }
+    assert.doesNotMatch(html, /Customize preview|memberley-summer\.zip|noindex,nofollow/);
     assert.match(
         html,
         /window\.addEventListener\('load'[\s\S]*?api\.ghostchat\.dev\/widget\.js/,
@@ -108,6 +114,7 @@ for (const [pagePath, logo] of Object.entries(competitorLogos)) {
         /no Memberley fee/,
         `${pagePath} price row must mention the no-fee Community plan`,
     );
+    assert.match(html, /Starter includes every module at 2% per transaction/, `${pagePath} must match the Starter calculator`);
     assert.doesNotMatch(html, /§/, `${pagePath} must not decorate eyebrows with section signs`);
     assert.match(
         html,
@@ -139,16 +146,20 @@ assert.doesNotMatch(
     /One workspace for the whole season/,
     'Homepage must not include the retired season audience strip',
 );
-assert.match(
-    homepage,
-    /min-h-\[3\.5rem\]/,
-    'Homepage comparison cards must reserve a consistent title row',
-);
-assert.match(
-    homepage,
-    /\/hero-macbook[a-z0-9-]*\.webp/,
-    'Homepage must use the transparent MacBook product hero',
-);
+assert.match(homepage, /role="tablist"/, 'Feature tour must be present');
+assert.equal((homepage.match(/role="tab"/g) ?? []).length, 6);
+assert.match(homepage, /src="\/summer\/club.webp"/, 'Club illustration missing');
+assert.match(homepage, /id="volume-slider"/, 'Pricing should include the plan calculator');
+assert.match(homepage, /data-percent="2"/, 'Starter uses 2% of transaction volume');
+const moduleCount = (homepage.match(/<input type="checkbox" value="\d+"/g) ?? []).length;
+assert.ok(moduleCount > 0, 'Community renewal should list optional modules');
+assert.ok(homepage.includes(`2% of every transaction. All ${moduleCount} modules included every year.`));
+assert.match(homepage, /Community pricing after year one/);
+assert.match(homepage, /<output>\s*\$700\s*<\/output>/, 'Starter costs $700 on $35,000');
+assert.match(homepage, /id="year-two"/, 'Show renewal costs for selected modules');
+for (const image of ['club.webp','club-sm.webp','tote.webp']) {
+    assert.ok((await stat(new URL('summer/' + image, outputDirectory))).size > 0);
+}
 assert.match(homepage, /\/product\/payments\.webp/, 'Homepage must include product proof');
 const guestPassVideo = 'product/guest-passes.mp4';
 assert.ok(homepage.includes(`href="/${guestPassVideo}"`), 'Guest pass demo must work without JavaScript');
@@ -161,7 +172,7 @@ assert.match(player, /preload="none"/, 'The walkthrough must not preload on page
 assert.doesNotMatch(player, /\bautoplay\b/, 'Playback must be user-initiated');
 assert.match(
     homepage,
-    /\/hero-macbook-768\.webp 768w/,
+    /\/summer\/club-sm\.webp 840w/,
     'Homepage hero image must ship responsive sources',
 );
 assert.match(
@@ -242,6 +253,10 @@ assert.match(
 );
 
 const helpPage = pages.find(({ pagePath }) => pagePath === 'help/index.html')?.html ?? '';
+assert.match(helpPage, /Starter includes every module for 2% of every transaction/);
+if (homepage.includes('data-flat="500"')) {
+    assert.match(helpPage, /At \$25,000, both plans cost \$500/);
+}
 
 assert.match(helpPage, /Email Tommy/, 'Help CTA must name the person who answers');
 assert.match(

@@ -1,0 +1,210 @@
+---
+import { hero } from "../config/summer";
+import { X, SlidersHorizontal } from "lucide-astro";
+---
+
+<aside id="studio" hidden>
+  <button id="reopen" aria-label="Open preview settings" hidden>
+    <SlidersHorizontal size={20} />
+  </button>
+  <form>
+    <div>
+      <b>Customize preview</b>
+      <button type="button" aria-label="Hide settings" id="hide">
+        <X size={21} />
+      </button>
+    </div>
+    <label>
+      First line
+      <input name="headline" maxlength="38" />
+    </label>
+    <label>
+      Second line
+      <input name="accent" maxlength="38" />
+    </label>
+    <label>
+      Introduction<textarea rows="4" name="intro" maxlength="280"></textarea>
+    </label>
+    <div>
+      <label>
+        Accent
+        <input name="color" type="color" />
+      </label>
+      <label>
+        Headline font
+        <select name="type">
+          <option value="serif">Fraunces</option>
+          <option value="sans">DM Sans</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Section spacing
+      <input type="range" min="75" max="130" name="spacing" />
+    </label>
+    <label class="with-check">
+      <input type="checkbox" name="motion" /> Animate the illustration
+    </label>
+    <div>
+      <button type="button" id="reset">
+        Reset
+      </button>
+      <button type="button" class="action primary" id="save">
+        Export settings
+      </button>
+    </div>
+    <p>Changes stay in this browser. Export a settings file to keep them with the source.</p>
+  </form>
+</aside>
+<script is:inline define:vars={{ hero }}>
+  (() => {
+    const studio = document.getElementById("studio"),
+      form = studio.querySelector("form"),
+      key = "memberley-summer-1";
+    const editorMode = new URLSearchParams(location.search).has("edit");
+    let values = { ...hero };
+    try {
+      Object.assign(values, JSON.parse(localStorage.getItem(key) || "{}"));
+    } catch {}
+    function draw() {
+      for (const name of ["headline", "accent", "intro"])
+        document.getElementById(name).textContent = values[name];
+      document.documentElement.style.setProperty("--blue", values.color);
+      document.documentElement.style.setProperty("--density", values.spacing / 100);
+      const scene = document.querySelector(".hero");
+      scene.dataset.type = values.type;
+      scene.dataset.motion = String(values.motion);
+    }
+    function init() {
+      for (const [k, v] of Object.entries(values)) {
+        const input = form.elements.namedItem(k);
+        if (!input) continue;
+        if (input.type === "checkbox") input.checked = v;
+        else input.value = v;
+      }
+      draw();
+    }
+    function open(active) {
+      studio.hidden = false;
+      form.hidden = !active;
+      studio.querySelector("#reopen").hidden = active;
+    }
+    init();
+    if (editorMode) open(true);
+    form.onsubmit = (e) => e.preventDefault();
+    form.oninput = (e) => {
+      const el = e.target;
+      values[el.name] =
+        el.type === "checkbox" ? el.checked : el.type === "range" ? Number(el.value) : el.value;
+      draw();
+      try {
+        localStorage.setItem(key, JSON.stringify(values));
+      } catch {}
+    };
+    studio.querySelector("#hide").onclick = () => open(false);
+    studio.querySelector("#reopen").onclick = () => open(true);
+    studio.querySelector("#reset").onclick = () => {
+      values = { ...hero };
+      init();
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    };
+    studio.querySelector("#save").onclick = () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob(["export const hero = " + JSON.stringify(values, null, 2) + ";\n"], { type: "text/plain" }),
+      );
+      link.download = "hero.ts";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "e") open(studio.hidden || form.hidden);
+      if (e.key === "Escape" && !studio.hidden) open(false);
+    });
+  })();
+</script>
+<style>
+  #studio {
+    position: fixed;
+    z-index: 60;
+    bottom: 1rem;
+    right: 1rem;
+    max-width: calc(100vw - 2rem);
+    font-size: 0.93rem;
+  }
+  form,
+  #reopen {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 12px 55px #102e4b38;
+    border: 1px solid var(--line);
+  }
+  form {
+    display: grid;
+    gap: 0.9rem;
+    max-height: 80dvh;
+    overflow: auto;
+    width: min(21rem, 100%);
+    margin-left: auto;
+  }
+  form > div,
+  .with-check {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .with-check {
+    justify-content: flex-start;
+  }
+  label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 580;
+    min-width: 0;
+  }
+  input,
+  textarea,
+  select {
+    border: 1px solid #bbcbd9;
+    border-radius: 0.45rem;
+    padding: 0.45rem 0.65rem;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 400;
+    accent-color: var(--blue);
+  }
+  input[type="color"],
+  select {
+    height: 2.6rem;
+  }
+  input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+  }
+  input[type="range"] {
+    padding: 0;
+  }
+  select {
+    appearance: none;
+    padding-right: 2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23102e4b' fill='none'/%3E%3C/svg%3E")
+      no-repeat right 0.65rem center/1rem;
+  }
+  p {
+    color: var(--text);
+    font-size: 0.84rem;
+  }
+  .action {
+    min-height: 2.7rem;
+    font-size: 0.9rem;
+  }
+  #reopen {
+    border-radius: 50%;
+    padding: 0.9rem;
+  }
+</style>

@@ -7,7 +7,7 @@ const configuredAppUrl = (
 export const APP_URL =
   configuredAppUrl && configuredAppUrl.length > 0
     ? configuredAppUrl
-    : import.meta.env.DEV
+    : import.meta.env.DEV && import.meta.env.PUBLIC_MEMBERLEY_PREVIEW !== "true"
       ? "http://memberley-app.test"
       : "https://app.memberley.com";
 
@@ -65,3 +65,6 @@ export const alternatives = [
     monogram: "CE",
   },
 ] as const;
+
+// Keep the local editor, sample pricing and analytics-free review mode out of production.
+export const preview = import.meta.env.DEV || import.meta.env.PUBLIC_MEMBERLEY_PREVIEW === "true";

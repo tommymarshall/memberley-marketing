@@ -1,4 +1,5 @@
 ---
+import { comparisonPricing } from "../../config/plans";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -45,7 +46,7 @@ const rows: {
   },
   {
     label: "Starting price",
-    memberley: "$0/yr + 3% per payment, or $500/yr with no Memberley fee",
+    memberley: comparisonPricing,
     competitor: "From $159/mo (Launch plan, annual billing)",
   },
   {
@@ -66,12 +67,12 @@ const rows: {
   },
   {
     label: "Email & SMS broadcasts",
-    memberley: "Flat-priced module · 1,000 SMS/mo included",
+    memberley: "1,000 SMS/mo in the Communications module",
     competitor: "Metered — 500 texts & 5,000 marketing emails/mo",
   },
   {
     label: "White-label branding on portal & emails",
-    memberley: "$100/yr module",
+    memberley: "Included on Starter · $100/yr on Community after year one",
     competitor: "Top tier only · $499 setup · 1-yr contract",
   },
   {
@@ -152,7 +153,7 @@ const reasons = [
   },
   {
     title: "Flat-priced comms, not metered",
-    body: "CourtReserve meters broadcasts at 500 texts and 5,000 marketing emails a month, then you pay per bundle. Memberley’s Communications module is $150/yr flat with 1,000 SMS a month included and unlimited email campaigns.",
+    body: "CourtReserve meters broadcasts at 500 texts and 5,000 marketing emails a month, then you pay per bundle. Memberley’s Communications module includes 1,000 texts a month and unlimited email campaigns. Starter includes it every year. On Community it costs $150/yr after year one.",
   },
   {
     title: "Room to grow beyond reservations",
@@ -309,7 +310,7 @@ const longWaits: {
     votes: 239,
     status: "In Progress",
     waiting: "3.8 yrs",
-    memberley: "Branded emails · $100/yr module",
+    memberley: "Branded emails included on Starter",
   },
   {
     idea: "Staff timeclock (Homebase integration)",
@@ -349,11 +350,11 @@ const faqs = [
   },
   {
     q: "How does pricing compare to CourtReserve?",
-    a: "CourtReserve publishes plans from $159/month on annual billing ($199 month to month) for its Launch plan, with seasonal pricing by quote. Memberley starts at $0/yr with unlimited members and a 3% payment fee — or a $500/yr Community plan with zero payment fees — plus flat-priced add-on modules ($100–$250/yr) you enable only if you need them, free for your entire first year.",
+    a: `CourtReserve publishes plans from $159/month on annual billing ($199 month to month) for its Launch plan, with seasonal pricing by quote. ${comparisonPricing} Standard Stripe processing fees apply to both Memberley plans.`,
   },
   {
     q: "Are texts and emails metered?",
-    a: "Not with Memberley. The Communications module is $150/yr flat and includes 1,000 SMS a month with unlimited email campaigns; if you need more texts in a busy month, top-ups are available in 1,000-message packs. CourtReserve’s published plans meter broadcasts at 500 texts and 5,000 marketing emails a month, then charge per bundle.",
+    a: "Not with Memberley. The Communications module is included on Starter and costs $150/yr on Community after year one. It includes 1,000 texts a month with unlimited email campaigns. If you need more texts in a busy month, top-ups are available in 1,000-message packs. CourtReserve’s published plans meter broadcasts at 500 texts and 5,000 marketing emails a month, then charge per bundle.",
   },
   {
     q: "Can we still run court reservations on Memberley?",
@@ -369,7 +370,7 @@ const faqs = [
   },
   {
     q: "Do you offer white-label branding?",
-    a: "Yes. The Branded Site & Embed module ($100/yr) applies your logo, colors, and typography across the member portal, sign-in pages, and emails, and lets you embed the portal in the website you already have — no setup fee and no annual contract.",
+    a: "Yes. The Branded Site & Embed module (included on Starter, $100/yr on Community after year one) applies your logo, colors, and typography across the member portal, sign-in pages, and emails, and lets you embed the portal in the website you already have — no setup fee and no annual contract.",
   },
   {
     q: "How quickly does CourtReserve act on customer feature requests?",
@@ -377,11 +378,11 @@ const faqs = [
   },
   {
     q: "Can Memberley schedule our front-desk and facility staff?",
-    a: "Yes. The Staffing module ($250/yr, free your first year) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. CourtReserve schedules instructors for lessons and clinics, and its help center says it has no traditional clock in and out for staff.",
+    a: "Yes. The Staffing module (included on Starter, $250/yr on Community after year one) gives staff their own logins with no admin access and a shift schedule by facility and position, with headcounts, short-shift warnings, and repeat and copy. Staff see My shifts, get reminders, request time off, and ask a coworker to cover or swap a shift. Turn on the time clock and they clock in and out from their phone, with timesheets, pay periods, and an export for payroll. CourtReserve schedules instructors for lessons and clinics, and its help center says it has no traditional clock in and out for staff.",
   },
   {
     q: "Can Memberley keep a membership tier to residents only?",
-    a: "Yes. The Residency Rules module ($200/yr, free your first year) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. We found no published address check in CourtReserve.",
+    a: "Yes. The Residency Rules module (included on Starter, $200/yr on Community after year one) checks each household’s address against the ZIP codes and streets you set. An application from outside them, or from an address another household already holds, waits for your review instead of going straight through, and you can still approve an exception by hand. We found no published address check in CourtReserve.",
   },
   {
     q: "Do you work with Northern Virginia clubs?",
@@ -423,7 +424,6 @@ const faqs = [
               class={`group ${primaryButton}`}
             >
               {TRIAL_CTA_LABEL}
-              <span class="transition group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
             </a>
             <a href="#compare" class={secondaryButton}>See the comparison</a>
           </div>
@@ -521,7 +521,7 @@ const faqs = [
 
           <div class="relative flex items-start justify-between gap-5 border-b border-stone-50/12 pb-5">
             <div>
-              <div class="font-mono text-[0.625rem] tracking-[0.12em] text-brand-400 uppercase">
+              <div class="font-mono text-[0.78rem] tracking-[0.12em] text-brand-400 uppercase">
                 Class offering
               </div>
               <h3 class="mt-2 text-[1.35rem] font-semibold tracking-[-0.025em] text-stone-50">
@@ -570,7 +570,7 @@ const faqs = [
 
             <div class="sm:w-44">
               <div class="rounded-[0.85rem] bg-stone-50 p-4 text-stone-950 shadow-btn">
-                <div class="font-mono text-[0.625rem] tracking-wide text-brand-800 uppercase">
+                <div class="font-mono text-[0.78rem] tracking-wide text-brand-800 uppercase">
                   One click
                 </div>
                 <div class="mt-2 text-[1.65rem] font-semibold tracking-[-0.04em]">24</div>
@@ -643,7 +643,7 @@ const faqs = [
                           href={row.link.href}
                           class="mt-1 block font-mono text-[0.6875rem] tracking-[0.04em] text-brand-800 underline decoration-brand-800/30 underline-offset-4 hover:decoration-brand-800"
                         >
-                          {row.link.label} <span aria-hidden="true">→</span>
+                          {row.link.label}
                         </a>
                       )}
                     </th>
@@ -1057,7 +1057,7 @@ const faqs = [
             data-marketing-location="alternative_cta"
             class={primaryButtonOnDark}
           >
-            {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
+            {TRIAL_CTA_LABEL}
           </a>
           <a
             href={DEMO_LOGIN_URL}

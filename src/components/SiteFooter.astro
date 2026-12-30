@@ -1,13 +1,6 @@
 ---
-import {
-  CONTACT_EMAIL,
-  DEMO_LOGIN_URL,
-  DOCS_URL,
-  SIGNUP_URL,
-  STATUS_URL,
-  TRIAL_CTA_LABEL,
-  alternatives,
-} from "../config/site";
+import Wordmark from "./Wordmark.astro";
+import { CONTACT_EMAIL, DEMO_LOGIN_URL, DOCS_URL, preview, STATUS_URL, alternatives } from "../config/site";
 
 const groups = [
   {
@@ -40,68 +33,29 @@ const groups = [
 ];
 ---
 
-<footer class="border-t border-stone-950/8 bg-[#f4f1ed]">
-  <div class="mx-auto max-w-[74rem] px-5 py-16 sm:px-7 lg:px-8 lg:py-20">
-    <div class="grid gap-12 lg:grid-cols-[1.45fr_2fr] lg:gap-20">
-      <div class="max-w-[31rem]">
-        <a href="/" aria-label="Memberley homepage" class="inline-flex items-center gap-2.5">
-          <span class="grid size-8 place-items-center rounded-[0.7rem] bg-stone-950">
-            <img
-              src="/memberley-amper-dark.svg"
-              alt=""
-              width="22"
-              height="22"
-              class="size-[1.35rem]"
-              loading="lazy"
-              decoding="async"
-            />
-          </span>
-          <span class="text-[0.9375rem] font-semibold tracking-[-0.025em] text-stone-950">
-            Memberley
-          </span>
-        </a>
-        <p class="mt-5 max-w-[40ch] text-[0.9375rem] leading-relaxed text-stone-600">
-          The calm way to run memberships, payments, reservations, and the
-          front desk for pool and swim-tennis clubs.
-        </p>
-        <a
-          href={SIGNUP_URL}
-          data-marketing-event="trial_started"
-          data-marketing-location="footer"
-          class="mt-7 inline-flex items-center gap-2 rounded-full bg-stone-950 px-4 py-2.5 text-[0.8125rem] font-semibold text-white shadow-btn transition hover:-translate-y-px hover:bg-stone-800 motion-reduce:transform-none"
-        >
-          {TRIAL_CTA_LABEL} <span aria-hidden="true">→</span>
-        </a>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <Wordmark />
+        <p>Built in Northern Virginia for the clubs that bring neighbors together.</p>
       </div>
-
-      <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
-        {
-          groups.map((group) => (
-            <div>
-              <div class="font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-stone-400 uppercase">
-                {group.title}
-              </div>
-              <ul role="list" class="mt-4 space-y-2.5">
-                {group.links.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      class="text-[0.8125rem] leading-snug text-stone-600 transition hover:text-stone-950"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
+      {groups.map((group) => (
+        <div>
+          <h3>{group.title}</h3>
+          {group.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      ))}
     </div>
-
-    <div class="mt-14 flex flex-col gap-2 border-t border-stone-950/8 pt-6 text-[0.75rem] text-stone-500 sm:flex-row sm:items-center sm:justify-between">
-      <span>© 2026 Memberley, Inc.</span>
-      <span>Built in Northern Virginia for the clubs that bring neighbors together.</span>
+    <div class="colophon">
+      <span>© {new Date().getFullYear()} Memberley, Inc.</span>
+      {preview && (
+        <div>
+          <a href="/?edit">Customize preview</a>
+        </div>
+      )}
     </div>
   </div>
 </footer>
