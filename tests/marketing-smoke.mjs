@@ -150,6 +150,11 @@ assert.match(homepage, /role="tablist"/, 'Feature tour must be present');
 assert.equal((homepage.match(/role="tab"/g) ?? []).length, 6);
 assert.match(homepage, /src="\/summer\/club.webp"/, 'Club illustration missing');
 assert.match(homepage, /id="volume-slider"/, 'Pricing should include the plan calculator');
+assert.match(
+    homepage,
+    /id="volume-slider"[\s\S]*?max="750000"/,
+    'Volume slider should reach $750,000',
+);
 assert.match(homepage, /data-percent="2"/, 'Starter uses 2% of transaction volume');
 const moduleCount = (homepage.match(/<input type="checkbox" value="\d+"/g) ?? []).length;
 assert.ok(moduleCount > 0, 'Community renewal should list optional modules');
