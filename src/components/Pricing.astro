@@ -38,7 +38,7 @@ import { ChevronDown } from "lucide-astro";
         id="volume-slider"
         type="range"
         min="0"
-        max="150000"
+        max="750000"
         step="500"
         value="35000"
       />
@@ -157,7 +157,7 @@ import { ChevronDown } from "lucide-astro";
   details.ontoggle = recalc;
   volume.oninput = () => {
     const number = Math.min(Number(volume.max), Math.max(0, Number(volume.value)));
-    slider.max = String(Math.max(150000, Math.ceil(number / 50000) * 50000));
+    slider.max = String(Math.max(750000, Math.ceil(number / 50000) * 50000));
     slider.value = volume.value || "0";
     recalc();
   };
