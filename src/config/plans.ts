@@ -39,7 +39,7 @@ const marketingMeta: Record<string, { featured: boolean; tagline: string }> = {
   community: {
     featured: true,
     tagline:
-      "A flat annual price for established clubs that want to keep every dollar of dues.",
+      "A flat annual price for established clubs, with no Memberley transaction fee.",
   },
 };
 
