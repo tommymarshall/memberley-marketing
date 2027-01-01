@@ -181,6 +181,7 @@ export const modules: AddOnModule[] = [
   {
     name: "Branded site & embed",
     price: "$100/yr",
-    description: "A member portal that fits the website you already have.",
+    description:
+      "A club website you can build and host in Memberley, or a member portal that fits the website you already have.",
   },
 ];

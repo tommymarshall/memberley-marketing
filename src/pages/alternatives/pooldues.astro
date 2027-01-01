@@ -66,6 +66,13 @@ const rows: {
     memberley: true,
     competitor: false,
   },
+  // pooldues.com: "We host your website on our fast, dedicated servers"
+  // (checked 2027-01-01).
+  {
+    label: "Club website builder & hosting",
+    memberley: "Build & host · or keep your current site",
+    competitor: "Hosted club website",
+  },
   // pooldues.com/communications-1: "All mail is white-labeled"; the club site
   // is one PoolDues builds and hosts on the club's domain (2026-12).
   {
@@ -146,8 +153,8 @@ const reasons = [
     body: "PoolDues runs payments through PayPal. With Memberley you connect your own Stripe account; members check out with any card, Apple Pay, or Google Pay, and payouts typically reach your bank in 1–2 business days.",
   },
   {
-    title: "Keep the website you already have",
-    body: "PoolDues hosts your club site on their servers. Memberley’s member portal embeds into the website you already own and run — no migrating your whole web presence onto a vendor.",
+    title: "Host the site, or keep the one you have",
+    body: "PoolDues hosts your club site on their servers. Memberley can build and host a club website too, or embed the member portal into the website you already own and run.",
   },
   {
     title: "Pricing that fits your pool",
@@ -210,7 +217,7 @@ const faqs = [
   },
   {
     q: "Do we have to move our website to Memberley?",
-    a: "No. Unlike PoolDues, which hosts your site on its servers, Memberley embeds the member portal — profile, reservations, payments, documents, announcements — into the website you already have, themed to match.",
+    a: "No. You can keep the website you already have and embed the member portal — profile, reservations, payments, documents, announcements — themed to match. A club can also build and host a public website in Memberley. Website Setup is where a club owner requests a move if you want the site on Memberley. PoolDues hosts the club site on its servers.",
   },
   {
     q: "How does pricing compare to PoolDues?",
@@ -241,7 +248,7 @@ const faqs = [
 
 <Layout
   title="PoolDues Alternative for Swim & Tennis Clubs | Memberley"
-  description="Looking for a PoolDues alternative? Memberley runs memberships, dues, reservations, guest passes, and check-in — with payments to your own Stripe account (not PayPal), your existing website, built-in email & SMS, and free migration."
+  description="Looking for a PoolDues alternative? Memberley runs memberships, dues, reservations, guest passes, and check-in — with payments to your own Stripe account (not PayPal), a club website you can host or keep, built-in email & SMS, and free migration."
 >
   <div class="min-h-dvh paper-light font-sans text-stone-900 antialiased">
     <SiteHeader />
@@ -262,9 +269,9 @@ const faqs = [
           >
             Everything swim & tennis clubs need (dues, reservations, guest
             passes, check-in), but members pay into <strong>your</strong> Stripe account
-            instead of PayPal, the portal lives on the website you
-            <strong>already</strong> have, and email, SMS, and accounting sync come
-            built in.
+            instead of PayPal, you can host the club website in Memberley or
+            keep the site you <strong>already</strong> have, and email, SMS, and
+            accounting sync come built in.
           </p>
           <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
@@ -433,11 +440,10 @@ const faqs = [
           <p class="text-[0.875rem] leading-relaxed text-stone-600">
             PoolDues is built for swim and tennis clubs, charges a flat yearly
             price, and will build and host your club website as part of the
-            package. The difference is
-            where things live. With Memberley your website stays where it is
-            with the member portal embedded in it, members pay into your own
-            Stripe account rather than through PayPal, and email and SMS sit in
-            the same workspace as dues and the gate.
+            package. Memberley can host a club website too, or keep the site
+            you already have with the member portal embedded in it. Members pay
+            into your own Stripe account rather than through PayPal, and email
+            and SMS sit in the same workspace as dues and the gate.
           </p>
         </div>
       </div>
@@ -533,7 +539,7 @@ const faqs = [
           <h2
             class={`mt-5 text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.05] text-balance ${display} text-stone-50`}
           >
-            Keep your dues. Keep your site.
+            Keep your dues. Host the site, or keep it.
           </h2>
           <p
             class="mt-6 max-w-[46ch] text-[1rem] leading-relaxed text-stone-400"

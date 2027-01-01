@@ -150,7 +150,7 @@ summary {
     "opsz" 82,
     "SOFT" 25;
 }
-:is(.tour, .switching, .pricing, .closing) h2 {
+:is(.tour, .switching, .pricing, .closing, #website) h2 {
   font-size: clamp(2.4rem, 3.6vw, 3.55rem);
   text-wrap: balance;
 }
@@ -476,6 +476,22 @@ details[open] > summary svg {
   align-items: center;
   gap: 7%;
   grid-template-columns: 36% 57%;
+}
+.website-points {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.website-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0.65rem 0;
+  font-weight: 530;
+}
+.closing figure.screen {
+  margin: 0;
+  cursor: default;
 }
 .tour-panel {
   padding-top: clamp(3rem, 5vw, 5rem);

@@ -115,6 +115,16 @@ for (const [pagePath, logo] of Object.entries(competitorLogos)) {
         `${pagePath} price row must mention the no-fee Community plan`,
     );
     assert.match(html, /Starter includes every module at 2% per transaction/, `${pagePath} must match the Starter calculator`);
+    assert.match(
+        html,
+        /Club website builder &amp; hosting/,
+        `${pagePath} must compare club website builder and hosting`,
+    );
+    assert.match(
+        html,
+        /Build &amp; host · or keep your current site/,
+        `${pagePath} must say Memberley can host a club site or keep the current one`,
+    );
     assert.doesNotMatch(html, /§/, `${pagePath} must not decorate eyebrows with section signs`);
     assert.match(
         html,
@@ -172,6 +182,13 @@ for (const image of ['club.webp','club-sm.webp','tote.webp']) {
     assert.ok((await stat(new URL('summer/' + image, outputDirectory))).size > 0);
 }
 assert.match(homepage, /\/product\/payments\.webp/, 'Homepage must include product proof');
+assert.match(homepage, /id="website"/, 'Homepage must include the club website section');
+assert.match(homepage, /\/product\/website\.webp/, 'Homepage must show the website editor');
+assert.match(
+    homepage,
+    /build and host its public website in Memberley/,
+    'Homepage website section must say a club can build and host its site',
+);
 const guestPassVideo = 'product/guest-passes.mp4';
 assert.ok(homepage.includes(`href="/${guestPassVideo}"`), 'Guest pass demo must work without JavaScript');
 assert.ok((await stat(new URL(guestPassVideo, outputDirectory))).size > 0, 'Build must ship the guest pass video');
@@ -265,6 +282,12 @@ assert.match(
 
 const helpPage = pages.find(({ pagePath }) => pagePath === 'help/index.html')?.html ?? '';
 assert.match(helpPage, /Starter includes every module for 2% of every transaction/);
+assert.match(helpPage, /Can we build and host our club website in Memberley\?/);
+assert.match(helpPage, /Trial clubs cannot connect a domain/);
+assert.match(
+    helpPage,
+    /Live means the move request exists, an owner has approved the switch, and the custom domain is serving traffic/,
+);
 if (homepage.includes('data-flat="500"')) {
     assert.match(helpPage, /At \$25,000, both plans cost \$500/);
 }

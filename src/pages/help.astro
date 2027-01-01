@@ -39,7 +39,7 @@ const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What is Memberley?",
-        a: "Memberley runs the day-to-day of a neighborhood pool or swim & tennis club — memberships and dues, facility reservations, front-desk check-in, classes and programs, and member communications — in one workspace. HOAs with a pool or courts and private clubs run on it the same way.",
+        a: "Memberley runs the day-to-day of a neighborhood pool or swim & tennis club — memberships and dues, facility reservations, front-desk check-in, classes and programs, member communications, and a club website — in one workspace. HOAs with a pool or courts and private clubs run on it the same way.",
       },
       {
         q: "How long does setup take?",
@@ -105,7 +105,7 @@ const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do modules cost extra?",
-        a: "Starter always includes all modules, from reservations to staffing. On Community, you can try every module for the first year and pay only for the ones you keep after that.",
+        a: "Starter always includes all modules, from reservations to staffing and the club website. On Community, you can try every module for the first year and pay only for the ones you keep after that.",
       },
       {
         q: "Can we bill capital contributions, initiation fees, or special assessments?",
@@ -151,7 +151,19 @@ const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can we keep our existing website?",
-        a: "Yes. Memberley’s member portal embeds into the website you already have, themed to your colors, fonts, and logo — you don’t move your web presence onto our servers.",
+        a: "Yes. Memberley’s member portal still embeds into the website you already have, themed to your colors, fonts, and logo. A club can also build and host a public website in Memberley. Website Setup is where you manage that site.",
+      },
+      {
+        q: "Can we build and host our club website in Memberley?",
+        a: "Yes. With Branded Site & Embed, Website Setup starts a private draft with Home, About, Registration, Contact, and Rules. Clubs without saved branding get Memberley colors and fonts. Publish when the board is ready. Trial clubs can publish at the included address.",
+      },
+      {
+        q: "Can we use our club’s domain?",
+        a: "Yes, after the trial. On Website Setup, Use your club’s domain is where you connect it. Memberley staff claim the www hostname. DNS records appear on that page after the hostname is claimed. The club’s bare domain must redirect to https://www. Trial clubs cannot connect a domain.",
+      },
+      {
+        q: "Can we move an existing club website onto Memberley?",
+        a: "Yes, after the trial. On Website Setup, a club owner can request a move if the club already has a website. An owner approves the switch. Live means the move request exists, an owner has approved the switch, and the custom domain is serving traffic.",
       },
       {
         q: "How do you protect our members’ data?",
@@ -194,7 +206,7 @@ const allFaqs = faqGroups.flatMap((g) => g.faqs);
             <a href={DOCS_URL} class="text-link">documentation</a>, or{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} class="text-link">email Tommy</a>.
           </p>
-          <input type="search" id="search-help" aria-label="Search questions and answers" placeholder="Try guest passes, waitlists, or billing" class="mt-6 w-full rounded-xl border border-stone-300 bg-white px-5 py-4" />
+          <input type="search" id="search-help" aria-label="Search questions and answers" placeholder="Try guest passes, website, or billing" class="mt-6 w-full rounded-xl border border-stone-300 bg-white px-5 py-4" />
           <p id="match-count" role="status" class="mt-3 text-stone-600"></p>
         </div>
       </div>
