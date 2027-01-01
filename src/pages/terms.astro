@@ -8,7 +8,7 @@ const eyebrow =
     'font-mono text-[0.6875rem] font-medium tracking-wide text-brand-800 uppercase';
 const display = 'font-serif font-semibold tracking-tight';
 
-const lastUpdated = 'December 15, 2026';
+const lastUpdated = 'December 31, 2026';
 
 type Block = string | { items: string[] };
 
@@ -117,6 +117,7 @@ const sections: Section[] = [
             'Payment processing for Organizations, including card, bank (ACH), and point-of-sale payments, is provided by Stripe and is subject to the Stripe Connected Account Agreement, which includes the Stripe Terms of Service. By enabling payments, an Organization agrees to be bound by the Stripe Connected Account Agreement, as it may be modified by Stripe from time to time, and authorizes us to share information with Stripe as needed to provide payment services.',
             'Memberley is a software platform, not a bank, money transmitter, or payment processor. Funds paid to an Organization are collected into and paid out from the Organization’s own Stripe account, less applicable Stripe fees and any Memberley platform fee for the Organization’s plan. We do not hold Member funds and are not responsible for the timing or availability of payouts.',
             'The Organization is solely responsible for refunds, chargebacks, disputes, returned or failed payments, bank authorizations required for ACH debits, sales and other taxes, and for accurately describing what Members are paying for. Where a chargeback, refund, or dispute results in a negative balance or fees, the Organization is responsible for those amounts. Member disputes about dues, fees, or refunds must be raised with the Organization; Memberley is not a party to those transactions.',
+            'The Organization pays the processing fee on every payment it receives. We deduct it from the payment at the standard rates published on our Help page, along with any platform fee, and it is not returned if the payment is later refunded. When a payment is disputed, or is refunded without the refund being taken from the Organization, the Organization authorizes us to recover the disputed or refunded amount, and any dispute fees Stripe charges, from its Stripe balance, including by reversing transfers and debiting its Stripe account. If the balance is too low, we may recover the amount from later funds. We will pass back disputed amounts that are returned to us, and recovered amounts for refunds that fail.',
             'We may rely on Stripe’s fraud, compliance, and verification decisions and are not responsible for accounts that Stripe declines, restricts, or closes.',
         ],
     },
