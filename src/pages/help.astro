@@ -125,6 +125,11 @@ const faqGroups: FaqGroup[] = [
         q: "Where does members’ money go?",
         a: "Into your own Stripe account, connected through Stripe Connect. Members pay your club directly, and payouts typically reach your bank in 1–2 business days — no middleman holding your funds.",
       },
+      // Mirrors the app's rates (config/services.php, stripe.processing_fees).
+      {
+        q: "Who pays Stripe’s processing fees?",
+        a: "Your club does, on both plans. Each fee comes out of the payment before it reaches your Stripe account, so there’s no separate bill. Cards cost 2.9% + 30¢, and bank transfers cost 0.8%, up to $5. On $500 in dues, that’s $14.80 by card or $4 by bank transfer. If you refund a payment, the processing fee isn’t returned. Where your state allows it, you can add a card fee that members pay to help cover the cost.",
+      },
       {
         q: "Do you support ACH bank payments?",
         a: "Yes. Members can pay dues by card or ACH bank transfer, and receipts go out automatically on every charge. Your club can also pay its own Memberley subscription by ACH.",
