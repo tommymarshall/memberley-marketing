@@ -139,6 +139,12 @@ for (const path of [
     assert.ok(homepage.includes(path), `Homepage must link to ${path}`);
 }
 
+assert.match(homepage, /Enjoy your Seasons/, 'Homepage hero must use the approved headline');
+assert.doesNotMatch(
+    homepage,
+    /Less admin\.|More summer\./,
+    'Homepage must not keep the retired hero headline',
+);
 assert.match(homepage, /45-day free trial/, 'Homepage must emphasize the extended trial');
 assert.match(homepage, /https:\/\/demo\.memberley\.com/, 'Homepage must link to the live demo');
 assert.doesNotMatch(
@@ -263,6 +269,11 @@ if (homepage.includes('data-flat="500"')) {
     assert.match(helpPage, /At \$25,000, both plans cost \$500/);
 }
 
+assert.match(
+    helpPage,
+    /browse our <a\b[^>]*>documentation<\/a>, or <a\b[^>]*>email Tommy<\/a>/,
+    'Help intro must keep a space before the documentation and email links',
+);
 assert.match(helpPage, /Email Tommy/, 'Help CTA must name the person who answers');
 assert.match(
     helpPage,

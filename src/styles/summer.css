@@ -311,6 +311,9 @@ details[open] > summary svg {
   letter-spacing: -0.039em;
   animation-delay: 0.14s;
 }
+.hero h1 em:empty {
+  display: none;
+}
 .hero[data-type="sans"] h1,
 .hero[data-type="sans"] h1 em {
   font-family: "DM Sans Variable", sans-serif;
