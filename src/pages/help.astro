@@ -30,6 +30,9 @@ const breakEven = ((communityPriceDollars * 100) / starterFeePercentage).toLocal
   minimumFractionDigits: 0,
 });
 
+// Mirrors the app's rates (config/services.php, stripe.processing_fees).
+const processingRates = "2.9% + 30¢ per card payment, or 0.8% up to $5 per bank transfer";
+
 const faqGroups: FaqGroup[] = [
   {
     title: "Getting started",
@@ -94,7 +97,7 @@ const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What does Memberley cost?",
-        a: `Both plans include unlimited members. Starter includes every module for ${starterFeePercentage}% of every transaction through Memberley. There’s no annual fee or extra charge for modules, even after year one. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Community includes all modules for the first year, then each module you keep costs $100–$250 per year. Standard Stripe processing fees apply to both plans.`,
+        a: `Both plans include unlimited members. Starter includes every module for ${starterFeePercentage}% of every transaction through Memberley. There’s no annual fee or extra charge for modules, even after year one. Community costs ${communityPlan.price} per year with no Memberley transaction fee. Community includes all modules for the first year, then each module you keep costs $100–$250 per year. On both plans, your club also pays Stripe’s processing fees: ${processingRates}.`,
       },
       {
         q: "Which plan should we pick?",
@@ -125,10 +128,9 @@ const faqGroups: FaqGroup[] = [
         q: "Where does members’ money go?",
         a: "Into your own Stripe account, connected through Stripe Connect. Members pay your club directly, and payouts typically reach your bank in 1–2 business days — no middleman holding your funds.",
       },
-      // Mirrors the app's rates (config/services.php, stripe.processing_fees).
       {
         q: "Who pays Stripe’s processing fees?",
-        a: "Your club does, on both plans. Each fee comes out of the payment before it reaches your Stripe account, so there’s no separate bill. Cards cost 2.9% + 30¢, and bank transfers cost 0.8%, up to $5. On $500 in dues, that’s $14.80 by card or $4 by bank transfer. If you refund a payment, the processing fee isn’t returned. Where your state allows it, you can add a card fee that members pay to help cover the cost.",
+        a: `Your club does, on both plans. Each fee comes out of the payment before it reaches your Stripe account, so there’s no separate bill. The rates are ${processingRates}. On $500 in dues, that’s $14.80 by card or $4 by bank transfer. If you refund a payment, the processing fee isn’t returned. Where your state allows it, you can add a card fee that members pay to help cover the cost.`,
       },
       {
         q: "Do you support ACH bank payments?",
