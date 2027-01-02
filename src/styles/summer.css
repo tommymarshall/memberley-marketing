@@ -7,7 +7,7 @@
   --line: #d5e4ec;
   --nav-height: 5.5rem;
   --density: 1;
-  --serif: "Fraunces Variable", Georgia, serif;
+  --serif: "Young Serif", Georgia, serif;
   --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
   --ml-brand-50: var(--mist);
   --ml-brand-100: #def1ff;
@@ -143,12 +143,9 @@ summary {
 .closing h2,
 .wordmark {
   font-family: var(--serif);
-  font-weight: 480;
+  font-weight: 400;
   letter-spacing: -0.038em;
   line-height: 1.06;
-  font-variation-settings:
-    "opsz" 82,
-    "SOFT" 25;
 }
 :is(.tour, .switching, .pricing, .closing, #website) h2 {
   font-size: clamp(2.4rem, 3.6vw, 3.55rem);
@@ -157,7 +154,7 @@ summary {
 :is(.hero, .switching, .closing) em {
   font-style: italic;
   color: var(--blue);
-  font-weight: 450;
+  font-weight: 400;
 }
 .kicker + h2 {
   margin-top: 1.2rem;
@@ -191,7 +188,7 @@ summary {
   font-size: 1.95rem;
   gap: 0.52rem;
   letter-spacing: -0.055em;
-  font-weight: 645;
+  font-weight: 400;
   color: var(--ink);
 }
 .wordmark svg {
@@ -318,7 +315,6 @@ details[open] > summary svg {
 .hero[data-type="sans"] h1 em {
   font-family: "DM Sans Variable", sans-serif;
   font-weight: 600;
-  font-variation-settings: normal;
 }
 .lede {
   max-width: min(94%, 29rem);

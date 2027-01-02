@@ -1,13 +1,12 @@
 @import 'tailwindcss';
 
 @import '@fontsource-variable/dm-sans';
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource/young-serif';
 @import './summer.css';
 
 @theme inline {
     --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+    --font-serif: 'Young Serif', ui-serif, Georgia, serif;
     --font-mono: 'DM Sans Variable', sans-serif;
 
     --color-brand-50: var(--ml-brand-50);
